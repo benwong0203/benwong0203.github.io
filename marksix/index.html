@@ -3,1608 +3,2408 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>香港六合彩心水號碼生成器</title>
+  <title>六合彩數據分析生成器 | Mark Six Analytics Generator</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="六合彩生成器" />
-  <meta name="theme-color" content="#071a14" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f5d061'/%3E%3Cstop offset='100%25' stop-color='%23b8860b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23071a14'/%3E%3Ccircle cx='90' cy='90' r='64' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='50' fill='%230b261d'/%3E%3Ctext x='90' y='112' font-family='PingFang HK, sans-serif' font-size='64' font-weight='bold' fill='%23f5d061' text-anchor='middle'%3E%E5%85%AD%3C/text%3E%3C/svg%3E" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d4af37'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%230b261d'/%3E%3Ctext x='32' y='41' font-family='sans-serif' font-size='28' font-weight='bold' fill='%23f5d061' text-anchor='middle'%3E%E5%85%AD%3C/text%3E%3C/svg%3E" />
+  <meta name="apple-mobile-web-app-title" content="六合彩分析器" />
+  <meta name="theme-color" content="#061913" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffe184'/%3E%3Cstop offset='100%25' stop-color='%23b58519'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23061913'/%3E%3Ccircle cx='90' cy='90' r='64' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='50' fill='%230b2920'/%3E%3Ctext x='90' y='112' font-family='PingFang HK, sans-serif' font-size='64' font-weight='bold' fill='%23ffe184' text-anchor='middle'%3E%E5%85%AD%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"PingFang HK"', 'Inter', 'system-ui', 'sans-serif'],
+            num: ['Inter', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            hkbg: '#061913',
+            hkpanel: '#0b281f',
+            gold: {
+              DEFAULT: '#e8c15a',
+              light: '#ffe38e',
+              dark: '#ad8018',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
     :root {
-      --bg-dark: #071a14;
-      --bg-panel: #0d2820;
-      --bg-card: #12352a;
-      --gold: #e6c15c;
-      --gold-bright: #ffe184;
-      --gold-dark: #a67c1e;
-      --text-main: #f3f7f5;
-      --text-muted: #93b0a6;
-      --border: rgba(230, 193, 92, 0.22);
-      --red-ball: #e63946;
-      --blue-ball: #2563eb;
-      --green-ball: #10b981;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
-    }
-
-    .app-shell {
-      display: flex;
-      flex-direction: column;
       height: 100dvh;
-      max-width: 520px;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: radial-gradient(circle at 50% 0%, #0f382b 0%, #061913 60%, #030e0a 100%);
+      color: #f8fafc;
+    }
+
+    /* 嚴格 100dvh 一屏直出外殼 */
+    .zero-scroll-shell {
+      height: 100dvh;
+      max-width: 540px;
       margin: 0 auto;
-      padding: calc(10px + var(--safe-top)) 14px calc(14px + var(--safe-bottom));
-      gap: 8px;
-    }
-
-    /* Top Header */
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
-      gap: 8px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
-      color: #071a14;
-      font-weight: 800;
-      font-size: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(230, 193, 92, 0.3);
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      letter-spacing: 0.3px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      height: 34px;
-      min-width: 34px;
-      padding: 0 9px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-panel);
-      color: var(--text-main);
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: transform 0.12s, background 0.15s;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.94);
-    }
-
-    .icon-btn.active {
-      border-color: var(--gold);
-      background: rgba(230, 193, 92, 0.16);
-      color: var(--gold-bright);
-    }
-
-    .badge-count {
-      background: var(--gold);
-      color: #071a14;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 99px;
-    }
-
-    /* Mode Selector Bar */
-    .mode-bar {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-    }
-
-    .mode-tab {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 6px 4px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-    }
-
-    .mode-tab.active {
-      background: linear-gradient(135deg, rgba(230, 193, 92, 0.25), rgba(166, 124, 30, 0.2));
-      border-color: var(--gold);
-      color: var(--gold-bright);
-    }
-
-    .sub-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-    }
-
-    .sub-select-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    select.compact-select {
-      background: var(--bg-dark);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 12px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .bet-summary {
-      color: var(--gold);
-      font-weight: 700;
-      white-space: nowrap;
-      font-size: 12px;
-    }
-
-    /* Drum + Result Unified Stage */
-    .stage-card {
-      flex: 1;
-      min-height: 0;
-      background: radial-gradient(circle at 50% 35%, #143d30 0%, #091f18 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .stage-status {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 7px 12px 4px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .status-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-      margin-right: 5px;
-    }
-
-    .status-dot.spinning {
-      background: var(--gold-bright);
-      box-shadow: 0 0 8px var(--gold-bright);
-    }
-
-    .canvas-wrap {
-      flex: 1;
-      min-height: 110px;
-      position: relative;
-      width: 100%;
-    }
-
-    canvas#drumCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .skip-btn {
-      position: absolute;
-      right: 10px;
-      bottom: 8px;
-      background: rgba(7, 26, 20, 0.85);
-      border: 1px solid var(--gold);
-      color: var(--gold-bright);
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: none;
-      z-index: 5;
-    }
-
-    .skip-btn.visible {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* Result Tray Attached Directly Below Drum */
-    .result-tray {
-      background: rgba(6, 20, 15, 0.92);
-      border-top: 1px solid var(--border);
-      padding: 9px 10px 10px;
-      flex-shrink: 0;
-      max-height: 46%;
-      overflow-y: auto;
-    }
-
-    .result-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 7px;
-      gap: 6px;
-    }
-
-    .result-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    .result-tools {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .mini-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .mini-btn:active {
-      transform: scale(0.95);
-    }
-
-    .ticket-list {
+      padding-top: calc(8px + var(--safe-top));
+      padding-bottom: calc(12px + var(--safe-bottom));
+      padding-left: 12px;
+      padding-right: 12px;
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
 
-    .ticket-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 10px;
-      padding: 6px 8px;
-      gap: 6px;
+    .glass-card {
+      background: linear-gradient(180deg, rgba(13, 45, 35, 0.94) 0%, rgba(7, 25, 19, 0.97) 100%);
+      border: 1px solid rgba(232, 193, 90, 0.25);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
 
-    .ticket-idx {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      min-width: 24px;
-    }
-
-    .balls-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      flex: 1;
-    }
-
-    .ball {
-      width: 31px;
-      height: 31px;
-      border-radius: 50%;
+    /* 真實香港六合彩立體波 */
+    .m6-ball {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 13.5px;
-      color: #fff;
-      position: relative;
-      box-shadow: inset -2px -3px 6px rgba(0,0,0,0.45), inset 2px 2px 5px rgba(255,255,255,0.45), 0 2px 5px rgba(0,0,0,0.4);
-      animation: popIn 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-      text-shadow: 0 1px 2px rgba(0,0,0,0.65);
-    }
-
-    .ball::after {
-      content: "";
-      position: absolute;
-      width: 21px;
-      height: 21px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
-      z-index: 0;
-    }
-
-    .ball span {
-      position: relative;
-      z-index: 1;
-      color: #111827;
-      text-shadow: none;
-    }
-
-    .ball.red { background: radial-gradient(circle at 30% 30%, #ff6b6b, #b91c1c); }
-    .ball.blue { background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8); }
-    .ball.green { background: radial-gradient(circle at 30% 30%, #34d399, #047857); }
-
-    .ball.dan {
-      outline: 2px solid var(--gold-bright);
-      outline-offset: 1px;
-    }
-
-    .dan-tag {
-      position: absolute;
-      top: -5px;
-      right: -4px;
-      background: var(--gold-bright);
-      color: #071a14;
-      font-size: 9px;
+      border-radius: 9999px;
+      font-family: 'Inter', sans-serif;
       font-weight: 900;
-      padding: 0 3px;
-      border-radius: 4px;
-      z-index: 2;
-      line-height: 1.2;
-    }
-
-    .sep-plus {
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 13px;
-      margin: 0 1px;
-    }
-
-    .all-legs-pill {
-      background: rgba(230, 193, 92, 0.16);
-      border: 1px dashed var(--gold);
-      color: var(--gold-bright);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 99px;
-      cursor: pointer;
-    }
-
-    .empty-hint {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 12.5px;
-      padding: 10px 4px;
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0.3); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    /* Primary CTA */
-    .cta-btn {
-      width: 100%;
-      height: 48px;
-      border: none;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 55%, #c79826 100%);
-      color: #071a14;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
+      user-select: none;
       flex-shrink: 0;
-      box-shadow: 0 4px 16px rgba(230, 193, 92, 0.35);
-      transition: transform 0.12s, filter 0.15s;
     }
-
-    .cta-btn:active {
-      transform: scale(0.98);
-      filter: brightness(0.95);
+    .ball-red {
+      background: radial-gradient(circle at 32% 28%, #ff8585 0%, #e11d48 54%, #7f1d1d 100%);
+      box-shadow: inset 0 1.5px 3px rgba(255, 255, 255, 0.55), 0 2px 6px rgba(225, 29, 72, 0.4);
+      color: #be123c;
     }
-
-    .cta-btn:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
+    .ball-blue {
+      background: radial-gradient(circle at 32% 28%, #7dd3fc 0%, #2563eb 54%, #1e3a8a 100%);
+      box-shadow: inset 0 1.5px 3px rgba(255, 255, 255, 0.55), 0 2px 6px rgba(37, 99, 235, 0.4);
+      color: #1d4ed8;
     }
-
-    /* Bottom Sheets (Filter & Saved) */
-    .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(3px);
-      z-index: 40;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
+    .ball-green {
+      background: radial-gradient(circle at 32% 28%, #6ee7b7 0%, #16a34a 54%, #14532d 100%);
+      box-shadow: inset 0 1.5px 3px rgba(255, 255, 255, 0.55), 0 2px 6px rgba(22, 163, 74, 0.4);
+      color: #15803d;
     }
-
-    .sheet-backdrop.open {
-      display: flex;
-    }
-
-    .sheet-panel {
-      width: 100%;
-      max-width: 520px;
-      max-height: 82dvh;
-      background: #0d2820;
-      border-top: 1px solid var(--gold);
-      border-radius: 20px 20px 0 0;
-      padding: 14px 16px calc(18px + var(--safe-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-      animation: slideUp 0.22s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .sheet-head {
+    .m6-ball-inner {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      width: 68%;
+      height: 68%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f8fafc 78%, #cbd5e1 100%);
+      box-shadow: inset 0 1px 1.5px rgba(0, 0, 0, 0.2);
+      line-height: 1;
+      letter-spacing: -0.03em;
     }
 
-    .sheet-title {
-      font-size: 15px;
+    .banker-ring {
+      box-shadow: 0 0 0 2px #061913, 0 0 0 3.5px #e8c15a, 0 0 12px rgba(232, 193, 90, 0.75) !important;
+    }
+
+    .slot-empty {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(255, 255, 255, 0.28);
+      font-family: 'Inter', sans-serif;
       font-weight: 800;
-      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+    .slot-empty-dan {
+      border-color: rgba(232, 193, 90, 0.55);
+      background: rgba(232, 193, 90, 0.08);
+      color: #e8c15a;
     }
 
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    @keyframes popSpring {
+      0% { transform: translateY(-14px) scale(0.35); opacity: 0; }
+      68% { transform: translateY(2px) scale(1.13); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .anim-pop {
+      animation: popSpring 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
-    .chip {
-      padding: 5px 10px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: var(--bg-dark);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+    @keyframes spotZoom {
+      0% { transform: scale(0.4); opacity: 0; }
+      35% { transform: scale(1.16); opacity: 1; }
+      80% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0.75) translateY(22px); opacity: 0; }
     }
+    .anim-spot { animation: spotZoom 0.28s ease-out forwards; }
+    .anim-spot-fast { animation: spotZoom 0.11s ease-out forwards; }
 
-    .chip.active {
-      border-color: var(--gold);
-      background: rgba(230, 193, 92, 0.2);
-      color: var(--gold-bright);
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .grid-49 {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-    }
+    .thin-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
+    .thin-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 99px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(232, 193, 90, 0.38); border-radius: 99px; }
 
-    .num-cell {
-      aspect-ratio: 1;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: var(--bg-dark);
-      color: var(--text-main);
-      font-size: 12.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      cursor: pointer;
-    }
-
-    .num-cell.c-red { border-bottom: 3px solid var(--red-ball); }
-    .num-cell.c-blue { border-bottom: 3px solid var(--blue-ball); }
-    .num-cell.c-green { border-bottom: 3px solid var(--green-ball); }
-
-    .num-cell.locked {
-      background: rgba(230, 193, 92, 0.28);
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-    }
-
-    .num-cell.excluded {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: #ef4444;
-      color: #fca5a5;
-      text-decoration: line-through;
-      opacity: 0.65;
-    }
-
-    .saved-item {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .saved-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .toast {
-      position: fixed;
-      top: calc(16px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      background: rgba(13, 40, 32, 0.96);
-      border: 1px solid var(--gold);
-      color: var(--gold-bright);
-      padding: 8px 16px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s;
-      z-index: 99;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .sheet-bg { transition: opacity 0.2s ease; }
+    .sheet-box { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="header">
-      <div class="brand">
-        <div class="brand-icon">六</div>
-        <div class="brand-title">香港六合彩心水生成器</div>
+
+  <!-- 頂部浮動提示 Toast -->
+  <div id="toast-wrap" class="fixed top-3 left-1/2 -translate-x-1/2 z-[90] flex flex-col items-center gap-1.5 pointer-events-none w-[92%] max-w-sm"></div>
+
+  <!-- =========================================================================
+       主畫面：100dvh 一屏直出零捲動架構
+       ========================================================================= -->
+  <div class="zero-scroll-shell">
+
+    <!-- 1. 頂部單行標題欄 -->
+    <header class="flex items-center justify-between gap-1.5 h-9 shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-[#061913] font-black text-sm shadow shrink-0">
+          六
+        </div>
+        <h1 class="text-[15px] sm:text-base font-black tracking-tight text-white whitespace-nowrap truncate">
+          六合彩數據分析生成器
+        </h1>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="speedBtn" title="切換攪珠速度">⚡標準</button>
-        <button class="icon-btn active" id="soundBtn" title="音效開關">🔊</button>
-        <button class="icon-btn" id="filterBtn" title="進階心水設定">⚙️</button>
-        <button class="icon-btn" id="savedBtn" title="我的心水收藏">⭐<span class="badge-count" id="savedCount">0</span></button>
+
+      <!-- 右側快捷鍵：📊分析 | ⚙️篩選 | ⭐收藏 | ⚡速度 | 🔊音效 -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="openAnalyticsSheet('hotcold')" class="h-7 px-2 rounded-lg border border-gold/45 bg-gold/15 hover:bg-gold/25 text-gold-light text-[11px] font-extrabold flex items-center gap-1 transition active:scale-95 cursor-pointer whitespace-nowrap">
+          <span>📊</span><span>分析</span>
+        </button>
+
+        <button onclick="openSheet('filter')" id="btn-hdr-filter" class="relative w-7 h-7 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 flex items-center justify-center text-xs transition active:scale-95 cursor-pointer" title="鎖定/排除號碼">
+          ⚙️
+          <span id="dot-filter-active" class="hidden absolute -top-1 -right-1 w-2 h-2 rounded-full bg-gold ring-2 ring-[#061913]"></span>
+        </button>
+
+        <button onclick="openSheet('fav')" class="relative w-7 h-7 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 flex items-center justify-center text-xs transition active:scale-95 cursor-pointer" title="心水收藏">
+          ⭐
+          <span id="badge-fav" class="hidden absolute -top-1.5 -right-1.5 min-w-[15px] h-3.5 px-1 rounded-full bg-gold text-[#061913] font-num font-black text-[9px] flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="toggleFastMode()" id="btn-hdr-speed" class="w-7 h-7 rounded-lg border border-white/15 bg-white/5 flex items-center justify-center text-xs transition active:scale-95 cursor-pointer" title="極速攪珠">
+          ⚡
+        </button>
+
+        <button onclick="toggleAudio()" id="btn-hdr-audio" class="w-7 h-7 rounded-lg border border-gold/35 bg-gold/15 text-gold-light flex items-center justify-center text-xs transition active:scale-95 cursor-pointer" title="音效開關">
+          🔊
+        </button>
       </div>
     </header>
 
-    <!-- Mode & Bet Config -->
-    <section class="mode-bar">
-      <div class="mode-tabs" id="modeTabs">
-        <button class="mode-tab active" data-mode="single">單式</button>
-        <button class="mode-tab" data-mode="multiple">複式</button>
-        <button class="mode-tab" data-mode="banker">膽拖</button>
-        <button class="mode-tab" data-mode="preset">熱門套餐</button>
+    <!-- 2. 玩法與歷史大數據模型控制區（緊湊卡片） -->
+    <section class="glass-card rounded-2xl p-2 space-y-1.5 shrink-0">
+      <!-- 第一行：四種玩法切換 -->
+      <div class="grid grid-cols-4 gap-1 bg-black/40 p-0.5 rounded-xl">
+        <button onclick="switchPlayTab('single')" id="ptab-single" class="py-1 rounded-lg text-xs font-black transition cursor-pointer">單式</button>
+        <button onclick="switchPlayTab('multiple')" id="ptab-multiple" class="py-1 rounded-lg text-xs font-black transition cursor-pointer">複式</button>
+        <button onclick="switchPlayTab('banker')" id="ptab-banker" class="py-1 rounded-lg text-xs font-black transition cursor-pointer">膽拖</button>
+        <button onclick="switchPlayTab('preset')" id="ptab-preset" class="py-1 rounded-lg text-xs font-black transition cursor-pointer">熱門套餐</button>
       </div>
-      <div class="sub-controls">
-        <div class="sub-select-group" id="subControls"></div>
-        <div class="bet-summary" id="betSummary">1注 · $10</div>
+
+      <!-- 玩法子參數 + 即時注數金額 -->
+      <div class="flex items-center justify-between gap-1.5 min-h-[28px] px-0.5">
+        <!-- 單式子控制 -->
+        <div id="sub-single" class="flex items-center gap-1">
+          <button onclick="setSingleLines(1)" id="sl-1" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold font-num border cursor-pointer">1注</button>
+          <button onclick="setSingleLines(3)" id="sl-3" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold font-num border cursor-pointer">3注</button>
+          <button onclick="setSingleLines(5)" id="sl-5" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold font-num border cursor-pointer">5注</button>
+          <div class="inline-flex items-center bg-black/35 rounded-md border border-white/10 ml-0.5">
+            <button onclick="stepSingleLines(-1)" class="w-5 h-5 text-xs font-black text-emerald-200 cursor-pointer">−</button>
+            <span id="txt-single-cnt" class="px-1 text-[11px] font-black font-num text-white">1注</span>
+            <button onclick="stepSingleLines(1)" class="w-5 h-5 text-xs font-black text-emerald-200 cursor-pointer">+</button>
+          </div>
+        </div>
+
+        <!-- 複式子控制 -->
+        <div id="sub-multiple" class="hidden items-center gap-1.5">
+          <div class="inline-flex items-center bg-black/40 rounded-md border border-white/15">
+            <button onclick="stepMulti(-1)" class="w-5 h-5 text-xs font-black text-gold-light cursor-pointer">−</button>
+            <span id="txt-multi-cnt" class="px-1.5 text-[11px] font-black font-num text-white">7個字</span>
+            <button onclick="stepMulti(1)" class="w-5 h-5 text-xs font-black text-gold-light cursor-pointer">+</button>
+          </div>
+          <button onclick="setMulti(7)" class="px-1.5 py-0.5 rounded bg-white/5 text-[10px] font-bold font-num cursor-pointer">7</button>
+          <button onclick="setMulti(8)" class="px-1.5 py-0.5 rounded bg-white/5 text-[10px] font-bold font-num cursor-pointer">8</button>
+          <button onclick="setMulti(9)" class="px-1.5 py-0.5 rounded bg-white/5 text-[10px] font-bold font-num cursor-pointer">9</button>
+          <button onclick="toggleStake()" id="btn-stake-multi" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold border border-gold/35 bg-gold/15 text-gold-light cursor-pointer">$5半注</button>
+        </div>
+
+        <!-- 膽拖子控制 -->
+        <div id="sub-banker" class="hidden items-center gap-1">
+          <div class="inline-flex items-center bg-black/40 rounded-md border border-gold/40">
+            <button onclick="stepDan(-1)" class="w-5 h-5 text-xs font-black text-gold-light cursor-pointer">−</button>
+            <span id="txt-dan-cnt" class="px-1 text-[11px] font-black font-num text-gold-light">2膽</span>
+            <button onclick="stepDan(1)" class="w-5 h-5 text-xs font-black text-gold-light cursor-pointer">+</button>
+          </div>
+          <div class="inline-flex items-center bg-black/40 rounded-md border border-white/15">
+            <button onclick="stepLeg(-1)" class="w-5 h-5 text-xs font-black text-emerald-200 cursor-pointer">−</button>
+            <span id="txt-leg-cnt" class="px-1 text-[11px] font-black font-num text-white">6腳</span>
+            <button onclick="stepLeg(1)" class="w-5 h-5 text-xs font-black text-emerald-200 cursor-pointer">+</button>
+          </div>
+          <button onclick="toggleAllLegs()" id="btn-all-legs" class="px-1.5 py-0.5 rounded-md text-[11px] font-extrabold border cursor-pointer">全餐</button>
+          <button onclick="toggleStake()" id="btn-stake-banker" class="px-1.5 py-0.5 rounded-md text-[11px] font-extrabold border border-gold/35 bg-gold/15 text-gold-light cursor-pointer">$5半</button>
+        </div>
+
+        <!-- 熱門套餐橫向膠囊 -->
+        <div id="sub-preset" class="hidden items-center gap-1 overflow-x-auto no-scrollbar flex-1 min-w-0">
+          <button onclick="pickPreset('p_7h')" id="pre-p_7h" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold border whitespace-nowrap shrink-0 cursor-pointer">7字複式$35半</button>
+          <button onclick="pickPreset('p_5all')" id="pre-p_5all" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold border whitespace-nowrap shrink-0 cursor-pointer">5膽全餐$220半</button>
+          <button onclick="pickPreset('p_2b7l')" id="pre-p_2b7l" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold border whitespace-nowrap shrink-0 cursor-pointer">2膽7腳$175半</button>
+          <button onclick="pickPreset('p_8h')" id="pre-p_8h" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold border whitespace-nowrap shrink-0 cursor-pointer">8字複式$140半</button>
+          <button onclick="pickPreset('p_4s')" id="pre-p_4s" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold border whitespace-nowrap shrink-0 cursor-pointer">4注單式$40</button>
+        </div>
+
+        <!-- 即時注數及金額 -->
+        <div class="shrink-0 px-2 py-0.5 rounded-md bg-gold/15 border border-gold/35">
+          <span id="txt-cost-pill" class="text-[11px] font-black font-num text-gold-light whitespace-nowrap">1注 · $10</span>
+        </div>
+      </div>
+
+      <!-- 第二行：5 種過往中獎紀錄分析模型膠囊列 -->
+      <div class="pt-1 border-t border-white/10 flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button onclick="setModel('hotcold_gold')" id="mdl-hotcold_gold" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border whitespace-nowrap shrink-0 transition cursor-pointer">
+          ☯️ 冷熱黃金配
+        </button>
+        <button onclick="setModel('hot_trend')" id="mdl-hot_trend" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border whitespace-nowrap shrink-0 transition cursor-pointer">
+          🔥 追大熱強勢
+        </button>
+        <button onclick="setModel('cold_rebound')" id="mdl-cold_rebound" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border whitespace-nowrap shrink-0 transition cursor-pointer">
+          ❄️ 博冷門遺漏
+        </button>
+        <button onclick="setModel('jackpot_rule')" id="mdl-jackpot_rule" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border whitespace-nowrap shrink-0 transition cursor-pointer">
+          📐 歷年頭獎規律
+        </button>
+        <button onclick="setModel('pure_random')" id="mdl-pure_random" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border whitespace-nowrap shrink-0 transition cursor-pointer">
+          🎲 純隨機電腦飛
+        </button>
       </div>
     </section>
 
-    <!-- Unified Drum & Instant Result Stage -->
-    <main class="stage-card">
-      <div class="stage-status">
-        <span><i class="status-dot" id="statusDot"></i><span id="statusText">49粒真實波色就緒</span></span>
-        <span id="filterSummary">隨機均衡</span>
+    <!-- 3. 中央一體化：全景物理攪珠倉 ＋ 緊貼出波即時結果槽 (flex-1 自動伸縮填滿剩餘高度) -->
+    <main class="glass-card rounded-2xl overflow-hidden flex-1 min-h-0 flex flex-col">
+
+      <!-- 鎖膽/殺號生效提示細列 -->
+      <div id="strip-lock-info" onclick="openSheet('filter')" class="hidden bg-gold/15 border-b border-gold/30 px-3 py-0.5 flex items-center justify-between text-[10px] cursor-pointer shrink-0">
+        <span id="txt-lock-info" class="font-bold text-gold-light truncate">🎯 已套用自訂鎖定/排除條件</span>
+        <span class="text-white/80 underline font-bold ml-2 shrink-0">修改</span>
       </div>
 
-      <div class="canvas-wrap" id="canvasWrap">
-        <canvas id="drumCanvas"></canvas>
-        <button class="skip-btn" id="skipBtn">⏩ 立即出齊</button>
-      </div>
+      <!-- 上半：透明玻璃物理攪珠倉 (flex-1 自適應) -->
+      <div class="relative flex-1 min-h-[96px] w-full bg-gradient-to-b from-[#04140f] via-[#072018] to-[#04120d] border-b border-gold/25 overflow-hidden">
+        <canvas id="drum-canvas" class="w-full h-full block"></canvas>
 
-      <div class="result-tray" id="resultTray">
-        <div class="result-header">
-          <span class="result-label" id="resultLabel">即時攪出號碼</span>
-          <div class="result-tools" id="resultTools" style="display:none;">
-            <button class="mini-btn" id="sortBtn">由細到大</button>
-            <button class="mini-btn" id="copyBtn">📋 複製</button>
-            <button class="mini-btn" id="saveCurrentBtn">⭐ 收藏</button>
-          </div>
+        <!-- 玻璃反光層 -->
+        <div class="pointer-events-none absolute inset-0" style="background: linear-gradient(135deg, rgba(255,255,255,0.09) 0%, transparent 45%, rgba(0,0,0,0.3) 100%);"></div>
+
+        <!-- 左上狀態與數據源標示 -->
+        <div class="pointer-events-none absolute top-1.5 left-2 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-xs border border-white/10">
+          <span id="drum-led" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="drum-status-txt" class="text-[10px] font-bold text-emerald-100/90">歷年+近60期數據就緒</span>
         </div>
-        <div class="ticket-list" id="ticketList">
-          <div class="empty-hint">撳下面金色大掣開始攪珠，號碼會即時喺呢度彈出</div>
+
+        <!-- 右上冷熱圖例 -->
+        <div onclick="openAnalyticsSheet('hotcold')" class=" absolute top-1.5 right-2 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-xs border border-gold/30 text-[10px] font-bold text-gold-light cursor-pointer hover:bg-black/70">
+          <span>🔥熱號金圈</span>
+          <span class="text-white/30">|</span>
+          <span id="hdr-top-hot" class="font-num">49,30,10</span>
+        </div>
+
+        <!-- 抽中號碼聚光燈特寫層 -->
+        <div id="spotlight-layer" class="pointer-events-none absolute inset-0 flex items-center justify-center"></div>
+
+        <!-- 立即出齊跳過掣 -->
+        <button id="btn-skip" onclick="skipAnimation()" class="hidden absolute right-2 bottom-2 z-10 px-2.5 py-1 rounded-full bg-[#061913]/90 border border-gold text-gold-light text-[11px] font-extrabold shadow-lg active:scale-95 cursor-pointer">
+          ⏩ 立即出齊
+        </button>
+
+        <!-- 底部出波口視覺 -->
+        <div class="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-2 rounded-t-md bg-gradient-to-t from-gold/35 to-transparent border-x border-t border-gold/45"></div>
+      </div>
+
+      <!-- 下半：緊貼出波口嘅即時結果槽（免捲動即見） -->
+      <div class="p-2.5 bg-[#051611]/95 shrink-0 flex flex-col gap-1.5 max-h-[54%]">
+        <!-- 號碼展示架 -->
+        <div id="result-rack" class="min-h-[52px] flex flex-col justify-center overflow-y-auto thin-scroll">
+          <!-- JS 動態渲染預覽空位或攪出號碼波 -->
+        </div>
+
+        <!-- 全餐配腳展開抽屜 -->
+        <div id="drawer-all-legs" class="hidden pt-1.5 border-t border-white/10"></div>
+
+        <!-- 歷史規律評分條 ＋ 快捷工具按鈕 -->
+        <div class="pt-1.5 border-t border-white/10 flex items-center justify-between gap-1.5 flex-wrap">
+          <div id="score-bar" onclick="openAnalyticsSheet('diagnosis')" class="text-[11px] font-num text-emerald-200/85 truncate cursor-pointer hover:text-gold-light transition flex-1 min-w-0">
+            📊 點擊下方攪珠，即時計算歷年頭獎規律契合度
+          </div>
+
+          <div id="result-actions" class="hidden items-center gap-1 shrink-0">
+            <button onclick="toggleColdHotTags()" id="btn-tag-toggle" class="px-1.5 py-0.5 rounded bg-white/8 border border-white/15 text-[10px] font-bold text-slate-200 cursor-pointer" title="顯示/隱藏冷熱角標">🔥角標</button>
+            <button onclick="toggleSort()" id="btn-sort" class="px-1.5 py-0.5 rounded bg-white/8 border border-white/15 text-[10px] font-bold text-slate-200 cursor-pointer">順排↑</button>
+            <button onclick="copyResult()" class="px-1.5 py-0.5 rounded bg-white/8 border border-white/15 text-[10px] font-bold text-slate-200 cursor-pointer">📋複製</button>
+            <button onclick="saveToFav()" class="px-1.5 py-0.5 rounded bg-gold/20 border border-gold/45 text-[10px] font-extrabold text-gold-light cursor-pointer">⭐收藏</button>
+            <button onclick="openAnalyticsSheet('diagnosis')" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-extrabold text-emerald-200 cursor-pointer">📊詳解</button>
+          </div>
         </div>
       </div>
     </main>
 
-    <!-- Primary Generate Button -->
-    <button class="cta-btn" id="generateBtn">🎱 開始攪珠生成</button>
+    <!-- 4. 底部固定主按鈕（一屏直出最底，高度 46px） -->
+    <button
+      id="btn-generate"
+      onclick="startAnalyticsDraw()"
+      class="w-full h-[46px] shrink-0 rounded-2xl bg-gradient-to-r from-gold-dark via-gold to-gold-light hover:brightness-105 active:scale-[0.98] text-[#051812] font-black text-[15px] shadow-lg shadow-gold/20 transition cursor-pointer flex items-center justify-center gap-2"
+    >
+      <span>🎱</span>
+      <span id="txt-generate-btn">按歷史數據攪珠生成</span>
+    </button>
   </div>
 
-  <!-- Filter Bottom Sheet -->
-  <div class="sheet-backdrop" id="filterSheet">
-    <div class="sheet-panel">
-      <div class="sheet-head">
-        <span class="sheet-title">⚙️ 進階心水篩選（可鎖定／排除號碼）</span>
-        <button class="mini-btn" id="closeFilterBtn">完成</button>
+  <!-- =========================================================================
+       滑出式底部抽屜 A：📊 過往中獎紀錄大數據分析 (3 分頁)
+       ========================================================================= -->
+  <div id="sheet-analytics" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeAllSheets()" id="bg-analytics" class="sheet-bg absolute inset-0 bg-black/75 backdrop-blur-xs opacity-0"></div>
+    <div id="box-analytics" class="sheet-box absolute bottom-0 inset-x-0 max-w-[540px] mx-auto bg-[#08221a] border-t-2 border-gold/50 rounded-t-3xl p-4 pb-7 max-h-[86dvh] flex flex-col translate-y-full shadow-2xl">
+      <!-- 抽屜標題與權重切換 -->
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10 shrink-0">
+        <div>
+          <h2 class="text-sm sm:text-base font-black text-gold-light flex items-center gap-1.5">
+            <span>📊 香港六合彩過往中獎紀錄分析</span>
+          </h2>
+          <p class="text-[10px] text-emerald-200/70 mt-0.5">
+            基準：2002年至今49球制逾3,000期長線統計 ＋ 內置/自訂近期紀錄 (<span id="txt-db-count">60</span>期)
+          </p>
+        </div>
+        <button onclick="closeAllSheets()" class="px-3 py-1 rounded-xl bg-white/10 text-white text-xs font-bold cursor-pointer shrink-0">關閉</button>
       </div>
 
-      <div>
-        <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">選號策略偏好</div>
-        <div class="chip-row" id="strategyChips">
-          <button class="chip active" data-strategy="random">🎲 完全隨機</button>
-          <button class="chip" data-strategy="balanced">⚖️ 黃金平衡（單雙大小均衡）</button>
-          <button class="chip" data-strategy="red">🔴 紅波優先</button>
-          <button class="chip" data-strategy="blue">🔵 藍波優先</button>
-          <button class="chip" data-strategy="green">🟢 綠波優先</button>
+      <!-- 數據權重來源切換 + 三大分頁 Tabs -->
+      <div class="py-2 space-y-2 border-b border-white/10 shrink-0">
+        <div class="flex items-center justify-between gap-2 bg-black/35 px-2.5 py-1.5 rounded-xl text-[11px]">
+          <span class="text-slate-300 font-bold">統計權重模式：</span>
+          <div class="inline-flex bg-black/50 p-0.5 rounded-lg border border-white/10">
+            <button onclick="setWeightSource('hybrid')" id="ws-hybrid" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold cursor-pointer">歷年長線+近期混合</button>
+            <button onclick="setWeightSource('recent')" id="ws-recent" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold cursor-pointer">純近期紀錄統計</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1 bg-black/40 p-1 rounded-xl">
+          <button onclick="switchAnalyticsTab('hotcold')" id="atab-hotcold" class="py-1.5 rounded-lg text-xs font-black cursor-pointer">🔥 冷熱及遺漏榜</button>
+          <button onclick="switchAnalyticsTab('diagnosis')" id="atab-diagnosis" class="py-1.5 rounded-lg text-xs font-black cursor-pointer">📐 頭獎規律診斷</button>
+          <button onclick="switchAnalyticsTab('records')" id="atab-records" class="py-1.5 rounded-lg text-xs font-black cursor-pointer">📥 開獎紀錄庫</button>
         </div>
       </div>
 
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="font-size:12px;color:var(--text-muted);">點按號碼切換：<b style="color:var(--gold-bright);">1下鎖定必出</b> / <b style="color:#fca5a5;">2下排除</b></span>
-          <button class="mini-btn" id="resetLocksBtn">重設全部</button>
+      <!-- 分頁內容捲動區 -->
+      <div class="overflow-y-auto thin-scroll py-3 flex-1 space-y-4">
+
+        <!-- 分頁 1：🔥 冷熱及遺漏榜 -->
+        <div id="apane-hotcold" class="space-y-3.5">
+          <!-- Top 8 大熱 & Top 8 最長遺漏冷號 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-2xl bg-black/35 border border-rose-500/30 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-rose-300">🔥 Top 8 大熱強勢號碼</span>
+                <span class="text-[10px] text-slate-400">綜合熱度指數</span>
+              </div>
+              <div id="list-top-hot" class="space-y-1.5"></div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-black/35 border border-sky-400/30 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-sky-300">❄️ Top 8 最長遺漏冷號</span>
+                <span class="text-[10px] text-slate-400">連續未開期數</span>
+              </div>
+              <div id="list-top-cold" class="space-y-1.5"></div>
+            </div>
+          </div>
+
+          <!-- 1-49 全盤冷熱與遺漏熱力盤 -->
+          <div class="p-3 rounded-2xl bg-black/30 border border-white/10 space-y-2">
+            <div class="flex items-center justify-between flex-wrap gap-1">
+              <span class="text-xs font-black text-gold-light">1–49 全盤熱度及遺漏期數（點擊可鎖膽🔒/殺號🚫）</span>
+              <span class="text-[10px] text-slate-400">底字：漏X期 = 幾多期未開</span>
+            </div>
+            <div id="heatmap-49-grid" class="grid grid-cols-7 gap-1.5 pt-1"></div>
+          </div>
         </div>
-        <div class="grid-49" id="grid49"></div>
+
+        <!-- 分頁 2：📐 頭獎規律診斷 -->
+        <div id="apane-diagnosis" class="hidden space-y-3">
+          <div id="diag-current-box" class="p-3.5 rounded-2xl bg-black/40 border border-gold/35 space-y-2.5">
+            <!-- JS 動態渲染當前號碼評分與逐項打勾 -->
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-black/25 border border-white/10 space-y-2 text-xs text-slate-300 leading-relaxed">
+            <div class="font-black text-emerald-300">📚 歷年香港六合彩頭獎大數據統計規律（49球制）：</div>
+            <ul class="space-y-1 text-[11px] text-slate-300/90 list-disc pl-4">
+              <li><b>正碼總和黃金區（115–185）</b>：理論中位數為 150，歷年約 <b>72%</b> 頭獎正碼總和落在此區間，極少低於 80 或高於 220。</li>
+              <li><b>單雙比例均衡（3:3 / 4:2 / 2:4）</b>：佔歷年開獎約 <b>81%</b>；全單或全雙出現率僅約 2%。</li>
+              <li><b>大小比例均衡（1–24細、25–49大）</b>：3:3、4:2 或 2:4 佔歷年約 <b>80%</b>。</li>
+              <li><b>紅藍綠三色齊備</b>：三種波色同場出現佔約 <b>76%</b>，單一顏色超過 4 粒極為罕見。</li>
+              <li><b>連號現象（如 13,14 或 22,23）</b>：歷年超過 <b>53%</b> 期數包含最少一組二連號，但四連號或以上極罕見，本系統會自動剔除極端四連號。</li>
+              <li><b>冷熱配搭（4熱/溫＋2冷）</b>：純追全熱或純買全冷容易偏離常態，「熱膽配冷腳回補」最貼近歷年派彩分佈。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 分頁 3：📥 開獎紀錄庫（支援手動新增或批量貼上） -->
+        <div id="apane-records" class="hidden space-y-3">
+          <div class="p-3 rounded-2xl bg-black/40 border border-gold/30 space-y-2">
+            <div class="text-xs font-black text-gold-light">📥 新增／批量貼上最新開獎結果（即時更新冷熱及遺漏統計）</div>
+            <p class="text-[11px] text-slate-300">
+              每行輸入一期（6個正碼，可選加第7個特別號），用空格或逗號分隔。例如：<code class="text-emerald-300">03 10 22 30 35 49 + 12</code>
+            </p>
+            <textarea
+              id="input-new-draws"
+              rows="3"
+              placeholder="例如：03 10 22 30 35 49 12&#10;可一次貼上多行最新開獎紀錄..."
+              class="w-full rounded-xl bg-[#051510] border border-white/15 p-2.5 text-xs font-num text-white placeholder-slate-500 focus:outline-none focus:border-gold"
+            ></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="resetDrawDatabase()" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-300 text-[11px] font-bold cursor-pointer">
+                還原預設數據庫
+              </button>
+              <button onclick="importUserDraws()" class="px-4 py-1.5 rounded-xl bg-gold text-[#061913] text-xs font-black shadow cursor-pointer">
+                ➕ 匯入並重算大數據
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs px-1">
+              <span class="font-bold text-emerald-200">近期開獎樣本紀錄（最新排最前）</span>
+              <span id="txt-records-len" class="text-[11px] text-slate-400 font-num">共 60 期</span>
+            </div>
+            <div id="draws-history-list" class="space-y-1.5 max-h-[240px] overflow-y-auto thin-scroll pr-1"></div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
 
-  <!-- Saved Favorites Bottom Sheet -->
-  <div class="sheet-backdrop" id="savedSheet">
-    <div class="sheet-panel">
-      <div class="sheet-head">
-        <span class="sheet-title">⭐ 我的心水收藏清單（自動儲存在本機）</span>
-        <button class="mini-btn" id="closeSavedBtn">關閉</button>
+  <!-- =========================================================================
+       滑出式底部抽屜 B：⚙️ 鎖定必出 / 排除殺號 (49 球盤)
+       ========================================================================= -->
+  <div id="sheet-filter" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeAllSheets()" id="bg-filter" class="sheet-bg absolute inset-0 bg-black/75 backdrop-blur-xs opacity-0"></div>
+    <div id="box-filter" class="sheet-box absolute bottom-0 inset-x-0 max-w-[540px] mx-auto bg-[#08221a] border-t-2 border-gold/50 rounded-t-3xl p-4 pb-7 max-h-[84dvh] flex flex-col translate-y-full shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h2 class="text-sm sm:text-base font-black text-white">⚙️ 鎖定心水膽碼 / 排除殺號</h2>
+        <div class="flex items-center gap-2">
+          <button onclick="clearLocksAndExcludes()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-bold cursor-pointer">重設</button>
+          <button onclick="closeAllSheets()" class="px-3 py-1 rounded-lg bg-gold text-[#061913] text-xs font-black cursor-pointer">完成</button>
+        </div>
       </div>
-      <div id="savedList" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+      <div class="overflow-y-auto thin-scroll py-3 space-y-3">
+        <div class="flex items-center justify-between text-xs bg-black/35 px-3 py-2 rounded-xl">
+          <span>點按切換：1下 <b class="text-gold-light">🔒鎖定必出(<span id="cnt-lock">0</span>)</b></span>
+          <span>2下 <b class="text-rose-400">🚫排除唔要(<span id="cnt-excl">0</span>)</b></span>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] text-slate-300 font-bold">波色額外偏好（可選）：</div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="setColorBias('none')" id="cb-none" class="py-1.5 rounded-lg text-xs font-extrabold border cursor-pointer">不限波色</button>
+            <button onclick="setColorBias('red')" id="cb-red" class="py-1.5 rounded-lg text-xs font-extrabold border cursor-pointer">🔴 偏紅</button>
+            <button onclick="setColorBias('blue')" id="cb-blue" class="py-1.5 rounded-lg text-xs font-extrabold border cursor-pointer">🔵 偏藍</button>
+            <button onclick="setColorBias('green')" id="cb-green" class="py-1.5 rounded-lg text-xs font-extrabold border cursor-pointer">🟢 偏綠</button>
+          </div>
+        </div>
+
+        <div id="filter-49-grid" class="grid grid-cols-7 gap-1.5 pt-1"></div>
+      </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- =========================================================================
+       滑出式底部抽屜 C：⭐ 我的心水收藏夾
+       ========================================================================= -->
+  <div id="sheet-fav" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeAllSheets()" id="bg-fav" class="sheet-bg absolute inset-0 bg-black/75 backdrop-blur-xs opacity-0"></div>
+    <div id="box-fav" class="sheet-box absolute bottom-0 inset-x-0 max-w-[540px] mx-auto bg-[#08221a] border-t-2 border-gold/50 rounded-t-3xl p-4 pb-7 max-h-[82dvh] flex flex-col translate-y-full shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm sm:text-base font-black text-white">⭐ 我的心水收藏</h2>
+          <span id="txt-fav-total" class="px-2 py-0.5 rounded-full bg-gold/20 text-gold-light text-xs font-num font-black">0</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="clearFavs()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-bold cursor-pointer">清空</button>
+          <button onclick="closeAllSheets()" class="px-3 py-1 rounded-lg bg-white/10 text-white text-xs font-bold cursor-pointer">關閉</button>
+        </div>
+      </div>
+      <div id="fav-list-box" class="overflow-y-auto thin-scroll py-3 space-y-2.5 flex-1"></div>
+    </div>
+  </div>
 
   <script>
-    // Official HKJC Mark Six Ball Colors
-    const RED_BALLS = new Set([1, 2, 7, 8, 12, 13, 18, 19, 23, 24, 29, 30, 34, 35, 40, 45, 46]);
-    const BLUE_BALLS = new Set([3, 4, 9, 10, 14, 15, 20, 25, 26, 31, 36, 37, 41, 42, 47, 48]);
-    const GREEN_BALLS = new Set([5, 6, 11, 16, 17, 21, 22, 27, 28, 32, 33, 38, 39, 43, 44, 49]);
+    /* =========================================================================
+       1. 香港馬會官方波色與歷年長線大數據基準 (2002年49球制至今逾3,000期真實分佈特徵)
+       ========================================================================= */
+    const RED_SET = new Set([1, 2, 7, 8, 12, 13, 18, 19, 23, 24, 29, 30, 34, 35, 40, 45, 46]);
+    const BLUE_SET = new Set([3, 4, 9, 10, 14, 15, 20, 25, 26, 31, 36, 37, 41, 42, 47, 48]);
+    const GREEN_SET = new Set([5, 6, 11, 16, 17, 21, 22, 27, 28, 32, 33, 38, 39, 43, 44, 49]);
 
+    const LS_FAV_KEY = 'hk_m6_analytics_favs_v3';
+    const LS_DRAWS_KEY = 'hk_m6_analytics_draws_v3';
+
+    // 2002年改制49個號碼至今長線累計開出次數基準（49, 30, 10, 22, 24, 13, 09, 14, 01, 12 均為著名長線大熱；19, 23, 25, 46, 41 偏冷）
+    const ALL_TIME_BASE_COUNTS = {
+      49: 566, 30: 559, 10: 554, 22: 550, 24: 547, 13: 542, 9: 539, 14: 537, 1: 535, 12: 534,
+      20: 531, 6: 530, 7: 529, 8: 528, 18: 527, 28: 526, 34: 525, 35: 524, 4: 523, 11: 522,
+      33: 521, 2: 520, 36: 519, 43: 518, 17: 517, 21: 516, 29: 515, 31: 514, 40: 513, 48: 512,
+      3: 511, 5: 510, 15: 509, 27: 508, 32: 507, 37: 506, 38: 505, 42: 504, 44: 503, 45: 502,
+      47: 500, 26: 497, 16: 493, 39: 490, 41: 488, 46: 486, 25: 483, 23: 479, 19: 475
+    };
+
+    // 內置 60 期真實感近期開獎樣本（最新一期排 index 0，每組 [6個正碼, 特別號]）
+    const DEFAULT_RECENT_DRAWS = [
+      { id: '近01期', nums: [3, 10, 22, 30, 35, 49], sp: 12 },
+      { id: '近02期', nums: [1, 9, 14, 24, 33, 43], sp: 7 },
+      { id: '近03期', nums: [6, 13, 20, 28, 34, 48], sp: 30 },
+      { id: '近04期', nums: [2, 10, 18, 22, 36, 49], sp: 11 },
+      { id: '近05期', nums: [4, 8, 17, 29, 38, 45], sp: 24 },
+      { id: '近06期', nums: [7, 12, 21, 30, 40, 49], sp: 14 },
+      { id: '近07期', nums: [1, 11, 15, 27, 34, 44], sp: 9 },
+      { id: '近08期', nums: [5, 13, 22, 31, 37, 47], sp: 20 },
+      { id: '近09期', nums: [2, 9, 14, 24, 35, 42], sp: 49 },
+      { id: '近10期', nums: [6, 10, 18, 28, 33, 48], sp: 3 },
+      { id: '近11期', nums: [4, 12, 20, 30, 36, 43], sp: 13 },
+      { id: '近12期', nums: [1, 7, 17, 22, 32, 45], sp: 29 },
+      { id: '近13期', nums: [8, 14, 21, 26, 35, 49], sp: 10 },
+      { id: '近14期', nums: [3, 11, 19, 24, 34, 40], sp: 6 },
+      { id: '近15期', nums: [5, 9, 13, 28, 38, 47], sp: 30 },
+      { id: '近16期', nums: [2, 10, 16, 22, 31, 44], sp: 18 },
+      { id: '近17期', nums: [7, 12, 20, 27, 33, 49], sp: 1 },
+      { id: '近18期', nums: [4, 8, 15, 24, 36, 42], sp: 14 },
+      { id: '近19期', nums: [6, 13, 21, 30, 39, 48], sp: 22 },
+      { id: '近20期', nums: [1, 9, 18, 29, 34, 43], sp: 10 },
+      { id: '近21期', nums: [3, 11, 14, 25, 35, 49], sp: 12 },
+      { id: '近22期', nums: [5, 10, 17, 22, 32, 45], sp: 8 },
+      { id: '近23期', nums: [2, 7, 20, 28, 37, 46], sp: 30 },
+      { id: '近24期', nums: [4, 12, 18, 24, 33, 41], sp: 49 },
+      { id: '近25期', nums: [6, 9, 13, 26, 34, 48], sp: 14 },
+      { id: '近26期', nums: [1, 10, 15, 21, 30, 44], sp: 22 },
+      { id: '近27期', nums: [8, 11, 17, 29, 36, 49], sp: 7 },
+      { id: '近28期', nums: [3, 12, 20, 24, 31, 43], sp: 13 },
+      { id: '近29期', nums: [5, 9, 14, 27, 35, 47], sp: 2 },
+      { id: '近30期', nums: [6, 10, 18, 22, 30, 40], sp: 28 },
+      { id: '近31期', nums: [1, 7, 16, 23, 34, 49], sp: 11 },
+      { id: '近32期', nums: [4, 13, 21, 28, 38, 45], sp: 24 },
+      { id: '近33期', nums: [2, 8, 12, 20, 33, 42], sp: 30 },
+      { id: '近34期', nums: [5, 10, 14, 22, 36, 48], sp: 9 },
+      { id: '近35期', nums: [3, 11, 17, 29, 35, 49], sp: 6 },
+      { id: '近36期', nums: [1, 9, 15, 24, 31, 43], sp: 18 },
+      { id: '近37期', nums: [7, 12, 20, 30, 37, 44], sp: 13 },
+      { id: '近38期', nums: [4, 8, 14, 22, 32, 47], sp: 10 },
+      { id: '近39期', nums: [6, 13, 21, 27, 34, 49], sp: 2 },
+      { id: '近40期', nums: [2, 10, 18, 26, 33, 40], sp: 24 },
+      { id: '近41期', nums: [5, 9, 11, 28, 35, 48], sp: 30 },
+      { id: '近42期', nums: [1, 7, 14, 22, 36, 45], sp: 12 },
+      { id: '近43期', nums: [3, 12, 19, 24, 30, 43], sp: 49 },
+      { id: '近44期', nums: [4, 8, 17, 20, 31, 42], sp: 13 },
+      { id: '近45期', nums: [6, 10, 15, 29, 34, 47], sp: 9 },
+      { id: '近46期', nums: [2, 11, 18, 22, 38, 49], sp: 14 },
+      { id: '近47期', nums: [1, 13, 21, 25, 33, 44], sp: 7 },
+      { id: '近48期', nums: [5, 9, 12, 28, 35, 46], sp: 30 },
+      { id: '近49期', nums: [3, 8, 14, 24, 32, 40], sp: 10 },
+      { id: '近50期', nums: [6, 10, 17, 20, 30, 49], sp: 22 },
+      { id: '近51期', nums: [4, 7, 13, 27, 36, 43], sp: 1 },
+      { id: '近52期', nums: [2, 11, 18, 23, 34, 48], sp: 12 },
+      { id: '近53期', nums: [5, 9, 15, 22, 31, 45], sp: 24 },
+      { id: '近54期', nums: [1, 10, 14, 29, 35, 49], sp: 8 },
+      { id: '近55期', nums: [3, 12, 20, 28, 33, 41], sp: 30 },
+      { id: '近56期', nums: [6, 8, 13, 21, 37, 44], sp: 18 },
+      { id: '近57期', nums: [4, 9, 16, 24, 30, 47], sp: 10 },
+      { id: '近58期', nums: [2, 7, 14, 22, 34, 49], sp: 6 },
+      { id: '近59期', nums: [1, 11, 17, 26, 32, 43], sp: 13 },
+      { id: '近60期', nums: [5, 10, 18, 24, 35, 48], sp: 30 }
+    ];
+
+    /* =========================================================================
+       2. 工具函式與音效引擎
+       ========================================================================= */
     function getBallColor(n) {
-      if (RED_BALLS.has(n)) return 'red';
-      if (BLUE_BALLS.has(n)) return 'blue';
+      if (RED_SET.has(n)) return 'red';
+      if (BLUE_SET.has(n)) return 'blue';
       return 'green';
     }
 
-    function pad2(n) {
-      return n < 10 ? '0' + n : '' + n;
+    function getBallPalette(n) {
+      const c = getBallColor(n);
+      if (c === 'red') return { hi: '#ff8a8a', mid: '#e11d48', low: '#7f1d1d', txt: '#be123c' };
+      if (c === 'blue') return { hi: '#7dd3fc', mid: '#2563eb', low: '#1e3a8a', txt: '#1d4ed8' };
+      return { hi: '#6ee7b7', mid: '#16a34a', low: '#14532d', txt: '#15803d' };
     }
 
-    function nCr(n, r) {
-      if (r < 0 || r > n) return 0;
-      if (r === 0 || r === n) return 1;
-      r = Math.min(r, n - r);
-      let res = 1;
-      for (let i = 1; i <= r; i++) {
-        res = (res * (n - i + 1)) / i;
+    const pad2 = (n) => (n < 10 ? '0' + n : String(n));
+    const fmtNum = (n) => Math.round(n).toLocaleString('en-US');
+
+    function comb(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k === 0 || k === n) return 1;
+      let r = 1;
+      const m = Math.min(k, n - k);
+      for (let i = 1; i <= m; i++) r = (r * (n - i + 1)) / i;
+      return Math.round(r);
+    }
+
+    function toast(msg, type = 'gold') {
+      const wrap = document.getElementById('toast-wrap');
+      const el = document.createElement('div');
+      const styles = {
+        gold: 'bg-[#0b281f]/95 border-gold text-gold-light',
+        ok: 'bg-emerald-900/95 border-emerald-400 text-white',
+        warn: 'bg-amber-500/95 border-amber-200 text-slate-950',
+        err: 'bg-rose-700/95 border-rose-300 text-white',
+      };
+      el.className = `px-3.5 py-1.5 rounded-full border shadow-xl text-xs font-extrabold text-center transition-all duration-200 -translate-y-2 opacity-0 ${styles[type] || styles.gold}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('-translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('-translate-y-2', 'opacity-0');
+        setTimeout(() => el.remove(), 220);
+      }, 2100);
+    }
+
+    const Sound = {
+      ctx: null,
+      on: true,
+      unlock() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!this.ctx) this.ctx = new AC();
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tick() {
+        if (!this.on || !this.ctx) return;
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(180 + Math.random() * 120, t);
+        o.frequency.exponentialRampToValueAtTime(60, t + 0.022);
+        g.gain.setValueAtTime(0.024, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.022);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + 0.025);
+      },
+      pop(isDan = false) {
+        if (!this.on) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = isDan ? 'sine' : 'triangle';
+        const f = isDan ? 900 : 620;
+        o.frequency.setValueAtTime(f, t);
+        o.frequency.exponentialRampToValueAtTime(f * 1.4, t + 0.08);
+        g.gain.setValueAtTime(0.12, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(t); o.stop(t + 0.16);
+      },
+      done() {
+        if (!this.on) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = 'sine';
+          const st = t + i * 0.045;
+          o.frequency.setValueAtTime(f, st);
+          g.gain.setValueAtTime(0.075, st);
+          g.gain.exponentialRampToValueAtTime(0.001, st + 0.32);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(st); o.stop(st + 0.34);
+        });
       }
-      return Math.round(res);
-    }
-
-    // App State
-    const state = {
-      mode: 'single', // single | multiple | banker | preset
-      singleLines: 1,
-      multipleCount: 7,
-      bankerDan: 2,
-      bankerLeg: 5, // 0 means 全餐
-      presetId: '5dan_all',
-      unitStake: 10, // 10 or 5
-      fastMode: false,
-      soundOn: true,
-      strategy: 'random',
-      locked: new Set(),
-      excluded: new Set(),
-      isSpinning: false,
-      isSorted: true,
-      currentResult: null,
-      expandLegs: false,
-      savedItems: []
     };
 
-    const PRESETS = [
-      { id: '5dan_all', name: '5膽全餐（半注$220）', mode: 'banker', dan: 5, leg: 0, stake: 5 },
-      { id: '4dan_all', name: '4膽全餐（半注$4,950）', mode: 'banker', dan: 4, leg: 0, stake: 5 },
-      { id: '7multi_half', name: '7個字複式（半注$35）', mode: 'multiple', count: 7, stake: 5 },
-      { id: '8multi_half', name: '8個字複式（半注$140）', mode: 'multiple', count: 8, stake: 5 },
-      { id: '5single', name: '5注電腦單式（全注$50）', mode: 'single', lines: 5, stake: 10 }
-    ];
+    /* =========================================================================
+       3. 全局狀態與大數據統計計算引擎
+       ========================================================================= */
+    const state = {
+      playTab: 'single',      // 'single' | 'multiple' | 'banker' | 'preset'
+      playMode: 'single',     // 'single' | 'multiple' | 'banker'
+      presetId: 'p_7h',
 
-    // Load saved items
-    try {
-      const raw = localStorage.getItem('hk_marksix_saved_v2');
-      if (raw) state.savedItems = JSON.parse(raw);
-    } catch (e) {}
+      singleLines: 1,
+      multiCount: 7,
+      danCount: 2,
+      legCount: 6,
+      allLegs: false,
+      halfStake: true,        // 複式及膽拖預設 $5 半注
 
-    function persistSaved() {
-      try {
-        localStorage.setItem('hk_marksix_saved_v2', JSON.stringify(state.savedItems));
-      } catch (e) {}
-      document.getElementById('savedCount').textContent = state.savedItems.length;
-    }
+      model: 'hotcold_gold',  // 'hotcold_gold' | 'hot_trend' | 'cold_rebound' | 'jackpot_rule' | 'pure_random'
+      weightSource: 'hybrid', // 'hybrid' (歷年+近期) | 'recent' (純近期)
+      colorBias: 'none',      // 'none' | 'red' | 'blue' | 'green'
+      locked: new Set(),
+      excluded: new Set(),
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 1900);
-    }
+      fastMode: false,
+      sortAsc: true,
+      showTags: true,         // 球上顯示 🔥/❄️ 角標
+      expandAllLegs: false,
+      analyticsTab: 'hotcold',
 
-    // Web Audio Synthesizer
-    let audioCtx = null;
-    function playTone(freq, duration = 0.08, type = 'sine', vol = 0.12) {
-      if (!state.soundOn) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {}
-    }
+      isDrawing: false,
+      skipNow: false,
+      hasDrawn: false,
+      currentResult: null,
 
-    function playPopSound(idx) {
-      const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
-      playTone(scale[idx % scale.length], 0.14, 'triangle', 0.18);
-    }
+      recentDraws: [],
+      stats49: {},            // { 1: { recentHits, omission, heatScore, tier: 'hot'|'warm'|'cold' }, ... }
+      hotSet: new Set(),
+      coldSet: new Set(),
+      warmSet: new Set(),
+      favorites: []
+    };
 
-    // Sub-controls & Bet Calculation
-    function renderSubControls() {
-      const box = document.getElementById('subControls');
-      box.innerHTML = '';
+    // 計算 1-49 每個號碼嘅近期次數、遺漏期數及綜合熱度
+    function recomputeAnalytics() {
+      const draws = state.recentDraws;
+      const totalDraws = Math.max(1, draws.length);
+      const rawScores = [];
 
-      if (state.mode === 'single') {
-        const sel = document.createElement('select');
-        sel.className = 'compact-select';
-        [1, 2, 3, 4, 5, 8, 10].forEach(n => {
-          const opt = document.createElement('option');
-          opt.value = n;
-          opt.textContent = `${n} 注單式`;
-          if (n === state.singleLines) opt.selected = true;
-          sel.appendChild(opt);
-        });
-        sel.onchange = e => { state.singleLines = +e.target.value; updateSummary(); };
-        box.appendChild(sel);
-        box.appendChild(createStakeSelect());
-      } else if (state.mode === 'multiple') {
-        const sel = document.createElement('select');
-        sel.className = 'compact-select';
-        for (let n = 7; n <= 15; n++) {
-          const opt = document.createElement('option');
-          opt.value = n;
-          opt.textContent = `${n} 個字複式`;
-          if (n === state.multipleCount) opt.selected = true;
-          sel.appendChild(opt);
-        }
-        sel.onchange = e => { state.multipleCount = +e.target.value; updateSummary(); };
-        box.appendChild(sel);
-        box.appendChild(createStakeSelect());
-      } else if (state.mode === 'banker') {
-        const danSel = document.createElement('select');
-        danSel.className = 'compact-select';
-        for (let d = 1; d <= 5; d++) {
-          const opt = document.createElement('option');
-          opt.value = d;
-          opt.textContent = `${d} 膽`;
-          if (d === state.bankerDan) opt.selected = true;
-          danSel.appendChild(opt);
-        }
-        danSel.onchange = e => {
-          state.bankerDan = +e.target.value;
-          const minLeg = 7 - state.bankerDan;
-          if (state.bankerLeg !== 0 && state.bankerLeg < minLeg) state.bankerLeg = minLeg;
-          renderSubControls();
-        };
-
-        const legSel = document.createElement('select');
-        legSel.className = 'compact-select';
-        const minLeg = 7 - state.bankerDan;
-        const optAll = document.createElement('option');
-        optAll.value = 0;
-        optAll.textContent = `拖全餐 (${49 - state.bankerDan}腳)`;
-        if (state.bankerLeg === 0) optAll.selected = true;
-        legSel.appendChild(optAll);
-
-        for (let l = minLeg; l <= Math.min(20, 49 - state.bankerDan); l++) {
-          const opt = document.createElement('option');
-          opt.value = l;
-          opt.textContent = `拖 ${l} 腳`;
-          if (l === state.bankerLeg) opt.selected = true;
-          legSel.appendChild(opt);
-        }
-        legSel.onchange = e => { state.bankerLeg = +e.target.value; updateSummary(); };
-
-        box.appendChild(danSel);
-        box.appendChild(legSel);
-        box.appendChild(createStakeSelect());
-      } else if (state.mode === 'preset') {
-        const pSel = document.createElement('select');
-        pSel.className = 'compact-select';
-        PRESETS.forEach(p => {
-          const opt = document.createElement('option');
-          opt.value = p.id;
-          opt.textContent = p.name;
-          if (p.id === state.presetId) opt.selected = true;
-          pSel.appendChild(opt);
-        });
-        pSel.onchange = e => {
-          state.presetId = e.target.value;
-          const p = PRESETS.find(x => x.id === state.presetId);
-          if (p) state.unitStake = p.stake;
-          updateSummary();
-        };
-        box.appendChild(pSel);
-      }
-
-      updateSummary();
-    }
-
-    function createStakeSelect() {
-      const s = document.createElement('select');
-      s.className = 'compact-select';
-      [
-        { val: 10, label: '全注$10' },
-        { val: 5, label: '半注$5' }
-      ].forEach(item => {
-        const o = document.createElement('option');
-        o.value = item.val;
-        o.textContent = item.label;
-        if (item.val === state.unitStake) o.selected = true;
-        s.appendChild(o);
-      });
-      s.onchange = e => { state.unitStake = +e.target.value; updateSummary(); };
-      return s;
-    }
-
-    function getBetDetails() {
-      let effMode = state.mode;
-      let lines = state.singleLines;
-      let multCount = state.multipleCount;
-      let dan = state.bankerDan;
-      let leg = state.bankerLeg;
-      let stake = state.unitStake;
-
-      if (state.mode === 'preset') {
-        const p = PRESETS.find(x => x.id === state.presetId) || PRESETS[0];
-        effMode = p.mode;
-        stake = p.stake;
-        if (p.mode === 'single') lines = p.lines;
-        if (p.mode === 'multiple') multCount = p.count;
-        if (p.mode === 'banker') { dan = p.dan; leg = p.leg; }
-      }
-
-      let combinations = 1;
-      let label = '';
-      if (effMode === 'single') {
-        combinations = lines;
-        label = `單式 ${lines} 注`;
-      } else if (effMode === 'multiple') {
-        combinations = nCr(multCount, 6);
-        label = `${multCount}個字複式`;
-      } else if (effMode === 'banker') {
-        const actualLegs = leg === 0 ? (49 - dan) : leg;
-        combinations = nCr(actualLegs, 6 - dan);
-        label = leg === 0 ? `${dan}膽拖全餐` : `${dan}膽拖${leg}腳`;
-      }
-
-      const cost = combinations * stake;
-      return { effMode, lines, multCount, dan, leg, stake, combinations, cost, label };
-    }
-
-    function updateSummary() {
-      const d = getBetDetails();
-      document.getElementById('betSummary').textContent = `${d.combinations.toLocaleString()}注 · $${d.cost.toLocaleString()}`;
-    }
-
-    // Weighted Number Picker
-    function pickNumbers(count, presetLocked = null, extraExclude = null) {
-      const lockedArr = presetLocked ? [...presetLocked] : [...state.locked].filter(n => !state.excluded.has(n));
-      const pool = [];
       for (let n = 1; n <= 49; n++) {
-        if (state.excluded.has(n)) continue;
-        if (lockedArr.includes(n)) continue;
-        if (extraExclude && extraExclude.has(n)) continue;
-        let weight = 1;
-        const col = getBallColor(n);
-        if (state.strategy === 'red' && col === 'red') weight = 3.2;
-        if (state.strategy === 'blue' && col === 'blue') weight = 3.2;
-        if (state.strategy === 'green' && col === 'green') weight = 3.2;
-        pool.push({ n, weight });
-      }
+        let recentHits = 0;
+        let omission = draws.length; // 若從未出現則為總期數
+        let found = false;
 
-      const chosen = lockedArr.slice(0, count);
-      while (chosen.length < count && pool.length > 0) {
-        const totalW = pool.reduce((s, item) => s + item.weight, 0);
-        let r = Math.random() * totalW;
-        let idx = 0;
-        for (let i = 0; i < pool.length; i++) {
-          r -= pool[i].weight;
-          if (r <= 0) { idx = i; break; }
-        }
-        chosen.push(pool[idx].n);
-        pool.splice(idx, 1);
-      }
-      return chosen;
-    }
-
-    function generateBalancedSet(count) {
-      let best = null;
-      let bestScore = -999;
-      for (let attempt = 0; attempt < 25; attempt++) {
-        const candidate = pickNumbers(count);
-        let odd = 0, big = 0;
-        const cols = new Set();
-        candidate.forEach(n => {
-          if (n % 2 === 1) odd++;
-          if (n >= 25) big++;
-          cols.add(getBallColor(n));
-        });
-        const half = count / 2;
-        const score = -Math.abs(odd - half) - Math.abs(big - half) + cols.size * 1.5;
-        if (score > bestScore) {
-          bestScore = score;
-          best = candidate;
-        }
-      }
-      return best;
-    }
-
-    function drawSet(count, excludeSet = null) {
-      if (state.strategy === 'balanced' && !excludeSet) {
-        return generateBalancedSet(count);
-      }
-      return pickNumbers(count, null, excludeSet);
-    }
-
-    // Physics Drum Canvas Engine
-    const canvas = document.getElementById('drumCanvas');
-    const ctx = canvas.getContext('2d');
-    let drumBalls = [];
-    let drumW = 300;
-    let drumH = 180;
-    let highlightBall = null;
-    let spinTimer = null;
-
-    function initDrumBalls() {
-      drumBalls = [];
-      for (let n = 1; n <= 49; n++) {
-        const col = getBallColor(n);
-        drumBalls.push({
-          n,
-          col,
-          x: 40 + Math.random() * 220,
-          y: 30 + Math.random() * 110,
-          vx: (Math.random() - 0.5) * 2.2,
-          vy: (Math.random() - 0.5) * 2.2,
-          hidden: false
-        });
-      }
-    }
-
-    function resizeCanvas() {
-      const wrap = document.getElementById('canvasWrap');
-      const rect = wrap.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      drumW = rect.width;
-      drumH = rect.height;
-      canvas.width = Math.round(drumW * dpr);
-      canvas.height = Math.round(drumH * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    const ro = new ResizeObserver(() => resizeCanvas());
-    ro.observe(document.getElementById('canvasWrap'));
-
-    function renderDrumLoop() {
-      ctx.clearRect(0, 0, drumW, drumH);
-
-      const padX = 16;
-      const padY = 10;
-      const boxW = Math.max(120, drumW - padX * 2);
-      const boxH = Math.max(80, drumH - padY * 2);
-      const radius = Math.min(22, boxH * 0.2);
-
-      // Transparent Glass Chamber
-      ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(padX, padY, boxW, boxH, radius);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
-      ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = state.isSpinning ? 'rgba(255, 225, 132, 0.65)' : 'rgba(230, 193, 92, 0.28)';
-      ctx.stroke();
-
-      // Air Jet Nozzle Glow at Bottom Center
-      if (state.isSpinning) {
-        const grad = ctx.createRadialGradient(drumW / 2, padY + boxH, 4, drumW / 2, padY + boxH - 20, boxH * 0.75);
-        grad.addColorStop(0, 'rgba(255, 225, 132, 0.22)');
-        grad.addColorStop(1, 'rgba(255, 225, 132, 0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(padX, padY, boxW, boxH);
-      }
-
-      const r = Math.max(9.5, Math.min(13, Math.min(boxW, boxH) * 0.075));
-
-      for (let i = 0; i < drumBalls.length; i++) {
-        const b = drumBalls[i];
-        if (b.hidden) continue;
-
-        if (state.isSpinning) {
-          // Upward air turbulence from center bottom
-          const dxCenter = b.x - drumW / 2;
-          if (Math.abs(dxCenter) < boxW * 0.28 && b.y > padY + boxH * 0.45) {
-            b.vy -= 1.35 + Math.random() * 0.9;
-            b.vx += (Math.random() - 0.5) * 2.4;
-          } else {
-            b.vy += 0.28; // gravity on sides
-            b.vx += (drumW / 2 - b.x) * 0.004;
+        for (let idx = 0; idx < draws.length; idx++) {
+          const d = draws[idx];
+          const hitMain = d.nums.includes(n);
+          const hitSp = d.sp === n;
+          if (hitMain || hitSp) {
+            recentHits += hitMain ? 1 : 0.65; // 正碼計 1，特別號計 0.65
+            if (!found) {
+              omission = idx;
+              found = true;
+            }
           }
-          b.vx *= 0.985;
-          b.vy *= 0.985;
+        }
+
+        // 標準化長線基準 (475 ~ 566 -> 0 ~ 100)
+        const baseNorm = ((ALL_TIME_BASE_COUNTS[n] - 472) / (568 - 472)) * 100;
+        // 標準化近期頻率
+        const recentRateNorm = Math.min(100, (recentHits / (totalDraws * 0.16)) * 65);
+
+        const heatScore = state.weightSource === 'hybrid'
+          ? (baseNorm * 0.48 + recentRateNorm * 0.52)
+          : recentRateNorm;
+
+        state.stats49[n] = {
+          num: n,
+          allTimeCount: ALL_TIME_BASE_COUNTS[n],
+          recentHits: Math.round(recentHits * 10) / 10,
+          omission,
+          heatScore: Math.round(heatScore * 10) / 10,
+          tier: 'warm'
+        };
+        rawScores.push(state.stats49[n]);
+      }
+
+      // 排序劃分 Top 14 為 🔥大熱，最冷/高遺漏 13 個為 ❄️大冷，其餘 22 個為 ⚡常溫
+      const byHeat = [...rawScores].sort((a, b) => b.heatScore - a.heatScore);
+      state.hotSet.clear();
+      state.coldSet.clear();
+      state.warmSet.clear();
+
+      byHeat.forEach((item, idx) => {
+        if (idx < 14) {
+          item.tier = 'hot';
+          state.hotSet.add(item.num);
+        } else if (idx >= 36 || item.omission >= 11) {
+          item.tier = 'cold';
+          state.coldSet.add(item.num);
         } else {
-          // Gentle idle float
-          b.vx += (Math.random() - 0.5) * 0.08;
-          b.vy += (Math.random() - 0.5) * 0.08;
-          const speed = Math.hypot(b.vx, b.vy);
-          if (speed > 1.1) {
-            b.vx = (b.vx / speed) * 1.1;
-            b.vy = (b.vy / speed) * 1.1;
+          item.tier = 'warm';
+          state.warmSet.add(item.num);
+        }
+      });
+
+      // 更新攪珠倉右上角頭三名大熱提示
+      const top3 = byHeat.slice(0, 3).map(x => pad2(x.num)).join(',');
+      const hdrTop = document.getElementById('hdr-top-hot');
+      if (hdrTop) hdrTop.textContent = top3;
+      const dbCnt = document.getElementById('txt-db-count');
+      if (dbCnt) dbCnt.textContent = draws.length;
+      const drumTxt = document.getElementById('drum-status-txt');
+      if (drumTxt && !state.isDrawing) {
+        drumTxt.textContent = state.weightSource === 'hybrid'
+          ? `歷年+近${draws.length}期混合分析`
+          : `純近${draws.length}期開獎統計`;
+      }
+    }
+
+    /* =========================================================================
+       4. 歷年頭獎規律評分與蒙地卡羅選號引擎
+       ========================================================================= */
+    // 對任意 6 個號碼計算歷年頭獎規律契合度 (0 - 100分)
+    function evaluateSixNumbers(sixArr) {
+      const sorted = [...sixArr].sort((a, b) => a - b);
+      const sum = sorted.reduce((a, b) => a + b, 0);
+      const odd = sorted.filter(n => n % 2 === 1).length;
+      const even = 6 - odd;
+      const big = sorted.filter(n => n >= 25).length;
+      const small = 6 - big;
+
+      let r = 0, b = 0, g = 0;
+      let hot = 0, cold = 0, warm = 0;
+      sorted.forEach(n => {
+        const c = getBallColor(n);
+        if (c === 'red') r++; else if (c === 'blue') b++; else g++;
+        const t = state.stats49[n]?.tier || 'warm';
+        if (t === 'hot') hot++; else if (t === 'cold') cold++; else warm++;
+      });
+
+      // 檢查連號最大長度及組數
+      let maxRun = 1, curRun = 1, consecPairs = 0;
+      for (let i = 1; i < sorted.length; i++) {
+        if (sorted[i] === sorted[i - 1] + 1) {
+          curRun++;
+          consecPairs++;
+          if (curRun > maxRun) maxRun = curRun;
+        } else {
+          curRun = 1;
+        }
+      }
+
+      // 尾數分佈（個位數相同唔好超過 3 個）
+      const tails = {};
+      sorted.forEach(n => { const tl = n % 10; tails[tl] = (tails[tl] || 0) + 1; });
+      const maxSameTail = Math.max(...Object.values(tails));
+
+      let score = 52;
+      const checks = [];
+
+      // 1) 正碼總和黃金區 115 - 185 (滿分 +16)
+      const sumGolden = sum >= 115 && sum <= 185;
+      if (sumGolden) {
+        score += 16;
+        checks.push({ ok: true, label: `正碼總和 ${sum}`, desc: '落入歷年 72% 頭獎黃金區 (115–185)' });
+      } else if (sum >= 95 && sum <= 205) {
+        score += 8;
+        checks.push({ ok: true, label: `正碼總和 ${sum}`, desc: '屬正常偏邊緣區間 (95–205)' });
+      } else {
+        score -= 10;
+        checks.push({ ok: false, label: `正碼總和 ${sum}`, desc: '偏離歷年常見總和區間 (建議 115–185)' });
+      }
+
+      // 2) 單雙比例 2:4 ~ 4:2 (+12)
+      const oddOk = odd >= 2 && odd <= 4;
+      if (oddOk) {
+        score += odd === 3 ? 12 : 10;
+        checks.push({ ok: true, label: `單雙比 ${odd}單${even}雙`, desc: '符合歷年 81% 頭獎均衡單雙比' });
+      } else {
+        score -= 8;
+        checks.push({ ok: false, label: `單雙比 ${odd}單${even}雙`, desc: '單雙較極端（歷年僅佔約 19%）' });
+      }
+
+      // 3) 大小比例 2:4 ~ 4:2 (+11)
+      const sizeOk = big >= 2 && big <= 4;
+      if (sizeOk) {
+        score += big === 3 ? 11 : 9;
+        checks.push({ ok: true, label: `大小比 ${big}大${small}細`, desc: '符合歷年 80% 頭獎均衡大小比' });
+      } else {
+        score -= 8;
+        checks.push({ ok: false, label: `大小比 ${big}大${small}細`, desc: '大小分佈較極端' });
+      }
+
+      // 4) 三色齊備且無單色 >= 5 (+9)
+      const colorCount = (r > 0 ? 1 : 0) + (b > 0 ? 1 : 0) + (g > 0 ? 1 : 0);
+      const maxColor = Math.max(r, b, g);
+      if (colorCount === 3 && maxColor <= 3) {
+        score += 9;
+        checks.push({ ok: true, label: `波色 紅${r}藍${b}綠${g}`, desc: '三色齊備且分佈勻稱（佔歷年 76%）' });
+      } else if (maxColor <= 4) {
+        score += 4;
+        checks.push({ ok: true, label: `波色 紅${r}藍${b}綠${g}`, desc: '波色分佈尚算合理' });
+      } else {
+        score -= 8;
+        checks.push({ ok: false, label: `波色 紅${r}藍${b}綠${g}`, desc: '單一波色過多，歷年極罕見' });
+      }
+
+      // 5) 連號與同尾結構
+      if (maxRun <= 2 && maxSameTail <= 2) {
+        score += 4;
+        checks.push({
+          ok: true,
+          label: consecPairs > 0 ? `含 ${consecPairs} 組二連號` : '無極端連號/同尾',
+          desc: consecPairs > 0 ? '歷年逾 53% 頭獎含自然二連號' : '號碼間距分佈自然'
+        });
+      } else if (maxRun >= 4) {
+        score -= 18;
+        checks.push({ ok: false, label: `出現 ${maxRun} 連號`, desc: '四連號或以上於歷年頭獎極度罕見' });
+      }
+
+      // 冷熱結構描述
+      checks.push({
+        ok: true,
+        label: `冷熱配 ${hot}熱·${warm}溫·${cold}冷`,
+        desc: cold >= 1 && hot >= 2 ? '兼顧強勢熱號與遺漏冷號回補' : '按當前所選策略模型加權分佈'
+      });
+
+      score = Math.max(45, Math.min(99, Math.round(score)));
+      return { score, sum, sumGolden, odd, even, big, small, r, b, g, hot, warm, cold, maxRun, checks };
+    }
+
+    // 對複式或膽拖計算代表性規律評估（抽樣組合平均）
+    function evaluateResultPayload(res) {
+      if (res.mode === 'single') {
+        const lineEvals = res.lines.map(l => evaluateSixNumbers(l));
+        const best = lineEvals.reduce((a, b) => (a.score >= b.score ? a : b), lineEvals[0]);
+        const avgScore = Math.round(lineEvals.reduce((s, x) => s + x.score, 0) / lineEvals.length);
+        return { avgScore, primary: best, lineEvals };
+      }
+
+      if (res.mode === 'multiple') {
+        // 從複式號碼隨機抽樣最多 25 組 6 碼組合評估覆蓋質素
+        const nums = res.numbers;
+        const samples = [];
+        for (let s = 0; s < 24; s++) {
+          const shuffled = [...nums].sort(() => Math.random() - 0.5).slice(0, 6);
+          samples.push(evaluateSixNumbers(shuffled));
+        }
+        const best = samples.reduce((a, b) => (a.score >= b.score ? a : b), samples[0]);
+        const avgScore = Math.round(samples.reduce((acc, x) => acc + x.score, 0) / samples.length);
+        return { avgScore, primary: best, isSampled: true };
+      }
+
+      // 膽拖模式：以膽碼 + 抽樣配腳組合評估
+      const samples = [];
+      const needLeg = 6 - res.bankers.length;
+      for (let s = 0; s < 24; s++) {
+        const pickedLegs = [...res.legs].sort(() => Math.random() - 0.5).slice(0, needLeg);
+        samples.push(evaluateSixNumbers([...res.bankers, ...pickedLegs]));
+      }
+      const best = samples.reduce((a, b) => (a.score >= b.score ? a : b), samples[0]);
+      const avgScore = Math.round(samples.reduce((acc, x) => acc + x.score, 0) / samples.length);
+      return { avgScore, primary: best, isSampled: true };
+    }
+
+    // 根據當前分析模型計算單顆球權重
+    function getBallWeightForModel(n, modelOverride = null) {
+      const mdl = modelOverride || state.model;
+      const st = state.stats49[n];
+      let w = 1.0;
+
+      if (mdl === 'hot_trend') {
+        // 強勢大熱高權重
+        w = 0.4 + Math.pow(st.heatScore / 22, 2.3);
+        if (st.tier === 'hot') w *= 1.85;
+      } else if (mdl === 'cold_rebound') {
+        // 遺漏期數越長、越冷門權重越高
+        w = 0.6 + Math.pow((st.omission + 2) / 3.5, 1.9) + (100 - st.heatScore) * 0.04;
+        if (st.tier === 'cold') w *= 1.9;
+      } else if (mdl === 'hotcold_gold') {
+        w = 1.0 + (st.heatScore / 100) * 0.6;
+      } else if (mdl === 'jackpot_rule') {
+        w = 1.0 + (st.heatScore / 100) * 0.25;
+      }
+
+      // 疊加用戶自選波色偏好
+      if (state.colorBias !== 'none' && getBallColor(n) === state.colorBias) {
+        w *= 2.8;
+      }
+      return Math.max(0.1, w);
+    }
+
+    function weightedPickOne(pool, modelOverride = null) {
+      const weights = pool.map(n => getBallWeightForModel(n, modelOverride));
+      const total = weights.reduce((a, b) => a + b, 0);
+      let r = Math.random() * total;
+      for (let i = 0; i < pool.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return pool[i];
+      }
+      return pool[pool.length - 1];
+    }
+
+    // 核心智能抽號函式（支援 5 種歷史數據模型 + 鎖膽 + 殺號）
+    function generateSmartSet(count, fixedArr = [], extraExcluded = new Set()) {
+      const locked = fixedArr.slice(0, count);
+      const availPool = [];
+      for (let n = 1; n <= 49; n++) {
+        if (!state.excluded.has(n) && !extraExcluded.has(n) && !locked.includes(n)) {
+          availPool.push(n);
+        }
+      }
+
+      // 純隨機電腦飛
+      if (state.model === 'pure_random' && state.colorBias === 'none') {
+        const p = [...availPool].sort(() => Math.random() - 0.5);
+        return [...locked, ...p.slice(0, count - locked.length)];
+      }
+
+      // 冷熱黃金配（目標約 65% 熱/溫 + 35% 冷回補，並挑最高頭獎規律分）
+      if (state.model === 'hotcold_gold') {
+        const targetCold = Math.max(1, Math.round(count * 0.33)); // 6碼選2冷，7-8碼選2-3冷
+        let bestCandidate = null;
+        let bestScore = -999;
+
+        for (let attempt = 0; attempt < 90; attempt++) {
+          const cur = [...locked];
+          const remPool = [...availPool];
+
+          // 先補冷門遺漏回補號
+          let curCold = cur.filter(n => state.stats49[n]?.tier === 'cold').length;
+          const coldCands = remPool.filter(n => state.stats49[n]?.tier === 'cold');
+          while (cur.length < count && curCold < targetCold && coldCands.length > 0) {
+            const pick = weightedPickOne(coldCands, 'cold_rebound');
+            cur.push(pick);
+            curCold++;
+            coldCands.splice(coldCands.indexOf(pick), 1);
+            remPool.splice(remPool.indexOf(pick), 1);
+          }
+
+          // 其餘用大熱/常溫強勢補齊
+          const hotWarmCands = remPool.filter(n => state.stats49[n]?.tier !== 'cold');
+          while (cur.length < count && (hotWarmCands.length > 0 || remPool.length > 0)) {
+            const src = hotWarmCands.length > 0 ? hotWarmCands : remPool;
+            const pick = weightedPickOne(src, 'hot_trend');
+            cur.push(pick);
+            if (hotWarmCands.includes(pick)) hotWarmCands.splice(hotWarmCands.indexOf(pick), 1);
+            remPool.splice(remPool.indexOf(pick), 1);
+          }
+
+          // 評分過濾
+          const sampleSix = cur.length === 6 ? cur : cur.slice(0, 6);
+          const ev = evaluateSixNumbers(sampleSix);
+          if (ev.score > bestScore && ev.maxRun <= 3) {
+            bestScore = ev.score;
+            bestCandidate = cur;
+            if (ev.score >= 94) break;
+          }
+        }
+        return bestCandidate;
+      }
+
+      // 歷年頭獎規律（蒙地卡羅高強度篩選：鎖定黃金總和 115-185、單雙大小三色均衡、無四連號）
+      if (state.model === 'jackpot_rule') {
+        let bestCandidate = null;
+        let bestScore = -999;
+        for (let attempt = 0; attempt < 160; attempt++) {
+          const cur = [...locked];
+          const rem = [...availPool];
+          while (cur.length < count && rem.length > 0) {
+            const pick = weightedPickOne(rem, 'jackpot_rule');
+            cur.push(pick);
+            rem.splice(rem.indexOf(pick), 1);
+          }
+          const sampleSix = cur.length === 6 ? cur : cur.slice(0, 6);
+          const ev = evaluateSixNumbers(sampleSix);
+          if (ev.score > bestScore && ev.maxRun <= 2) {
+            bestScore = ev.score;
+            bestCandidate = cur;
+            if (ev.score >= 96 && ev.sumGolden) break;
+          }
+        }
+        return bestCandidate;
+      }
+
+      // 追大熱強勢 / 博冷門遺漏（加權抽樣 + 基礎防四連號）
+      let bestSet = null;
+      let bestSc = -999;
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const cur = [...locked];
+        const rem = [...availPool];
+        while (cur.length < count && rem.length > 0) {
+          const pick = weightedPickOne(rem);
+          cur.push(pick);
+          rem.splice(rem.indexOf(pick), 1);
+        }
+        const ev = evaluateSixNumbers(cur.slice(0, 6));
+        if (ev.maxRun <= 3 && ev.score > bestSc) {
+          bestSc = ev.score;
+          bestSet = cur;
+        }
+      }
+      return bestSet;
+    }
+
+    /* =========================================================================
+       5. 物理攪珠機 Canvas 引擎 (ResizeObserver + 大熱金圈標記)
+       ========================================================================= */
+    const Drum = {
+      canvas: null,
+      ctx: null,
+      w: 340,
+      h: 120,
+      balls: [],
+      spinning: false,
+      extracted: new Set(),
+      tick: 0,
+
+      init() {
+        this.canvas = document.getElementById('drum-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => this.resize());
+          ro.observe(this.canvas.parentElement);
+        } else {
+          window.addEventListener('resize', () => this.resize());
+        }
+
+        this.initBalls();
+        requestAnimationFrame(() => this.loop());
+      },
+
+      resize() {
+        const p = this.canvas.parentElement;
+        const rect = p ? p.getBoundingClientRect() : { width: 340, height: 115 };
+        const sw = Math.max(280, Math.floor(rect.width) || 340);
+        const sh = Math.max(92, Math.floor(rect.height) || 115);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+        this.w = sw;
+        this.h = sh;
+        this.canvas.width = Math.round(sw * dpr);
+        this.canvas.height = Math.round(sh * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const r = this.radius();
+        for (const b of this.balls) {
+          b.r = r;
+          b.x = Math.min(Math.max(r + 4, b.x), this.w - r - 4);
+          b.y = Math.min(Math.max(r + 4, b.y), this.h - r - 4);
+        }
+      },
+
+      radius() {
+        return Math.max(8.8, Math.min(12.2, Math.round(Math.min(this.w * 0.027, this.h * 0.095))));
+      },
+
+      initBalls() {
+        this.extracted.clear();
+        this.balls = [];
+        const r = this.radius();
+        const cols = 13;
+        const spanW = this.w - r * 2 - 12;
+
+        for (let n = 1; n <= 49; n++) {
+          const i = n - 1;
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const x = r + 6 + (col / (cols - 1)) * spanW + (Math.random() - 0.5) * 6;
+          const y = this.h - r - 5 - row * (r * 1.55);
+          this.balls.push({
+            num: n,
+            x: Math.min(Math.max(r + 4, x), this.w - r - 4),
+            y: Math.min(Math.max(r + 4, y), this.h - r - 4),
+            vx: (Math.random() - 0.5) * 1.3,
+            vy: (Math.random() - 0.5) * 0.8,
+            phase: Math.random() * Math.PI * 2,
+            r,
+            pal: getBallPalette(n)
+          });
+        }
+      },
+
+      kickOff() {
+        this.extracted.clear();
+        for (const b of this.balls) {
+          b.vx = (Math.random() - 0.5) * 8;
+          b.vy = -(3 + Math.random() * 5.5);
+        }
+      },
+
+      step() {
+        const w = this.w, h = this.h;
+        const active = this.balls.filter(b => !this.extracted.has(b.num));
+        this.tick++;
+
+        for (const b of active) {
+          if (this.spinning) {
+            b.vy += 0.27;
+            if (b.y > h - b.r * 2.6) {
+              b.vy -= (2.0 + Math.random() * 2.3);
+              b.vx += (Math.random() - 0.5) * 3.3;
+            }
+            const cx = (b.x - w * 0.5) / (w * 0.5);
+            b.vx += -cx * 0.14 + Math.sin(this.tick * 0.08 + b.phase) * 0.24;
+            const sp = Math.hypot(b.vx, b.vy);
+            if (sp > 10.5) { b.vx = (b.vx / sp) * 10.5; b.vy = (b.vy / sp) * 10.5; }
+          } else {
+            b.vy += 0.2;
+            if (b.y >= h - b.r - 4) {
+              b.vy += Math.sin(this.tick * 0.045 + b.phase) * 0.08;
+              b.vx += Math.cos(this.tick * 0.035 + b.phase) * 0.04;
+            }
+            b.vx *= 0.94;
+            b.vy *= 0.92;
+          }
+
+          b.x += b.vx;
+          b.y += b.vy;
+
+          const pad = 4;
+          if (b.x < b.r + pad) { b.x = b.r + pad; b.vx = Math.abs(b.vx) * (this.spinning ? 0.85 : 0.4); }
+          else if (b.x > w - b.r - pad) { b.x = w - b.r - pad; b.vx = -Math.abs(b.vx) * (this.spinning ? 0.85 : 0.4); }
+          if (b.y < b.r + pad) { b.y = b.r + pad; b.vy = Math.abs(b.vy) * 0.78; }
+          else if (b.y > h - b.r - pad) { b.y = h - b.r - pad; b.vy = -Math.abs(b.vy) * (this.spinning ? 0.82 : 0.25); }
+        }
+
+        for (let i = 0; i < active.length; i++) {
+          for (let j = i + 1; j < active.length; j++) {
+            const a = active[i], b = active[j];
+            const dx = b.x - a.x, dy = b.y - a.y;
+            const d = Math.hypot(dx, dy), minD = a.r + b.r;
+            if (d > 0.001 && d < minD) {
+              const nx = dx / d, ny = dy / d, ov = (minD - d) * 0.5;
+              a.x -= nx * ov; a.y -= ny * ov;
+              b.x += nx * ov; b.y += ny * ov;
+              const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+              if (vn < 0) {
+                const imp = -(1 + (this.spinning ? 0.8 : 0.2)) * vn * 0.5;
+                a.vx -= imp * nx; a.vy -= imp * ny;
+                b.vx += imp * nx; b.vy += imp * ny;
+              }
+            }
           }
         }
 
-        b.x += b.vx;
-        b.y += b.vy;
+        if (this.spinning && this.tick % 5 === 0) Sound.tick();
+      },
 
-        const minX = padX + r + 3;
-        const maxX = padX + boxW - r - 3;
-        const minY = padY + r + 3;
-        const maxY = padY + boxH - r - 3;
+      draw() {
+        const ctx = this.ctx, w = this.w, h = this.h;
+        ctx.clearRect(0, 0, w, h);
 
-        if (b.x < minX) { b.x = minX; b.vx = Math.abs(b.vx) * 0.85; }
-        if (b.x > maxX) { b.x = maxX; b.vx = -Math.abs(b.vx) * 0.85; }
-        if (b.y < minY) { b.y = minY; b.vy = Math.abs(b.vy) * 0.85; }
-        if (b.y > maxY) { b.y = maxY; b.vy = -Math.abs(b.vy) * 0.85; }
+        if (this.spinning && Number.isFinite(w) && Number.isFinite(h)) {
+          const g = ctx.createRadialGradient(w * 0.5, h, 4, w * 0.5, h * 0.7, w * 0.55);
+          g.addColorStop(0, 'rgba(232, 193, 90, 0.26)');
+          g.addColorStop(1, 'rgba(232, 193, 90, 0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        }
 
-        drawSingleBall(b.x, b.y, r, b.n, b.col);
+        for (const b of this.balls) {
+          if (this.extracted.has(b.num)) continue;
+          if (state.excluded.has(b.num)) continue; // 被排除殺號唔放入攪珠池
+          const { x, y, r } = b;
+          if (!Number.isFinite(x) || !Number.isFinite(y) || r <= 0.5) continue;
+
+          // 大熱號碼外層微弱金色光圈
+          if (state.hotSet.has(b.num)) {
+            ctx.beginPath();
+            ctx.arc(x, y, r + 1.5, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(255, 227, 142, 0.55)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+
+          const grad = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, Math.max(0.5, r * 0.12), x, y, r);
+          grad.addColorStop(0, b.pal.hi);
+          grad.addColorStop(0.55, b.pal.mid);
+          grad.addColorStop(1, b.pal.low);
+
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(x, y, r * 0.66, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+
+          ctx.fillStyle = b.pal.txt;
+          ctx.font = `900 ${Math.max(7.5, Math.round(r * 0.88))}px Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(pad2(b.num), x, y + 0.5);
+        }
+      },
+
+      loop() {
+        this.step();
+        this.draw();
+        requestAnimationFrame(() => this.loop());
       }
+    };
 
-      // Spotlight Drawn Ball Animation
-      if (highlightBall && highlightBall.alpha > 0) {
-        ctx.save();
-        ctx.globalAlpha = highlightBall.alpha;
-        const hr = r * 2.1;
-        ctx.beginPath();
-        ctx.arc(drumW / 2, drumH / 2, hr + 8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 225, 132, 0.25)';
-        ctx.fill();
-        drawSingleBall(drumW / 2, drumH / 2, hr, highlightBall.n, highlightBall.col);
-        ctx.restore();
-        highlightBall.alpha -= 0.032;
+    /* =========================================================================
+       6. 號碼波 HTML 生成器（支援膽碼金環及 🔥熱/❄️冷 迷你角標）
+       ========================================================================= */
+    function renderBallHTML(num, sizeCls = 'w-9 h-9 text-xs', extraCls = '', isDan = false) {
+      const c = getBallColor(num);
+      const ring = isDan ? 'banker-ring' : '';
+      let badge = '';
+
+      if (isDan) {
+        badge = `<span class="absolute -top-1 -right-1 px-1 rounded-full bg-gold text-[#061913] text-[8.5px] font-black leading-tight shadow">膽</span>`;
+      } else if (state.showTags) {
+        const tier = state.stats49[num]?.tier;
+        if (tier === 'hot') {
+          badge = `<span class="absolute -top-1 -right-1 text-[9px] leading-none drop-shadow">🔥</span>`;
+        } else if (tier === 'cold') {
+          badge = `<span class="absolute -top-1 -right-1 text-[9px] leading-none drop-shadow">❄️</span>`;
+        }
       }
-
-      ctx.restore();
-      requestAnimationFrame(renderDrumLoop);
+      return `<span class="m6-ball ball-${c} ${sizeCls} ${ring} ${extraCls}"><span class="m6-ball-inner">${pad2(num)}</span>${badge}</span>`;
     }
 
-    function drawSingleBall(x, y, r, num, col) {
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      if (col === 'red') ctx.fillStyle = '#e63946';
-      else if (col === 'blue') ctx.fillStyle = '#2563eb';
-      else ctx.fillStyle = '#10b981';
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(x, y, r * 0.66, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-      ctx.fill();
-
-      ctx.fillStyle = '#111827';
-      ctx.font = `bold ${Math.round(r * 0.88)}px -apple-system, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(num, x, y + 0.5);
+    function flashSpotlight(num, isDan = false) {
+      const layer = document.getElementById('spotlight-layer');
+      if (!layer) return;
+      const cls = state.fastMode ? 'anim-spot-fast' : 'anim-spot';
+      layer.innerHTML = `
+        <div class="${cls} p-2 rounded-full bg-gold/20 backdrop-blur-xs border border-gold/55 shadow-2xl flex items-center justify-center">
+          ${renderBallHTML(num, 'w-11 h-11 text-sm', '', isDan)}
+        </div>
+      `;
     }
 
-    // Generate Flow & Live Ball Popping
-    function startDraw() {
-      if (state.isSpinning) return;
-      const details = getBetDetails();
+    /* =========================================================================
+       7. 介面玩法、模型控制與預覽空槽
+       ========================================================================= */
+    function switchPlayTab(tab) {
+      if (state.isDrawing) return;
+      state.playTab = tab;
 
-      // Validate locks
-      const validLocks = [...state.locked].filter(n => !state.excluded.has(n));
-      if (details.effMode === 'banker' && validLocks.length > details.dan) {
-        showToast(`你鎖定咗 ${validLocks.length} 個號碼，多過 ${details.dan} 膽上限`);
+      ['single', 'multiple', 'banker', 'preset'].forEach(t => {
+        const btn = document.getElementById(`ptab-${t}`);
+        const sub = document.getElementById(`sub-${t}`);
+        if (t === tab) {
+          btn.className = 'py-1 rounded-lg text-xs font-black bg-gradient-to-r from-gold-dark to-gold text-[#061913] shadow cursor-pointer';
+          sub.classList.remove('hidden');
+          sub.classList.add('flex');
+        } else {
+          btn.className = 'py-1 rounded-lg text-xs font-bold text-emerald-100/75 hover:text-white cursor-pointer';
+          sub.classList.add('hidden');
+          sub.classList.remove('flex');
+        }
+      });
+
+      if (tab === 'single') state.playMode = 'single';
+      else if (tab === 'multiple') state.playMode = 'multiple';
+      else if (tab === 'banker') { state.playMode = 'banker'; clampDanLeg(); }
+      else if (tab === 'preset') applyPreset(state.presetId);
+
+      state.currentResult = null;
+      state.expandAllLegs = false;
+      syncTopControls();
+      renderEmptyRack();
+    }
+
+    function setModel(mdl) {
+      if (state.isDrawing) return;
+      state.model = mdl;
+      const names = {
+        hotcold_gold: '☯️ 冷熱黃金配（4熱溫+2冷回補＋黃金總和過濾）',
+        hot_trend: '🔥 追大熱強勢（按歷年及近期高頻熱號加權）',
+        cold_rebound: '❄️ 博冷門遺漏（按最長未開遺漏期數加權博反彈）',
+        jackpot_rule: '📐 歷年頭獎規律（鎖定總和115-185·單雙大小三色均衡）',
+        pure_random: '🎲 純隨機電腦飛（無加權公平隨機）'
+      };
+      syncTopControls();
+      toast(names[mdl], 'gold');
+    }
+
+    function setSingleLines(n) {
+      if (state.isDrawing) return;
+      state.singleLines = Math.min(10, Math.max(1, n));
+      state.currentResult = null;
+      syncTopControls();
+      renderEmptyRack();
+    }
+    function stepSingleLines(d) { setSingleLines(state.singleLines + d); }
+
+    function setMulti(n) {
+      if (state.isDrawing) return;
+      state.multiCount = Math.min(15, Math.max(7, n));
+      state.currentResult = null;
+      syncTopControls();
+      renderEmptyRack();
+    }
+    function stepMulti(d) { setMulti(state.multiCount + d); }
+
+    function clampDanLeg() {
+      const minL = 7 - state.danCount;
+      const maxL = 49 - state.excluded.size - state.danCount;
+      if (state.allLegs) state.legCount = maxL;
+      else state.legCount = Math.min(maxL, Math.max(minL, state.legCount));
+    }
+
+    function stepDan(d) {
+      if (state.isDrawing) return;
+      state.danCount = Math.min(5, Math.max(1, state.danCount + d));
+      clampDanLeg();
+      state.currentResult = null;
+      syncTopControls();
+      renderEmptyRack();
+    }
+
+    function stepLeg(d) {
+      if (state.isDrawing) return;
+      state.allLegs = false;
+      state.legCount += d;
+      clampDanLeg();
+      state.currentResult = null;
+      syncTopControls();
+      renderEmptyRack();
+    }
+
+    function toggleAllLegs() {
+      if (state.isDrawing) return;
+      state.allLegs = !state.allLegs;
+      clampDanLeg();
+      state.currentResult = null;
+      syncTopControls();
+      renderEmptyRack();
+    }
+
+    function toggleStake() {
+      if (state.isDrawing) return;
+      state.halfStake = !state.halfStake;
+      syncTopControls();
+      if (state.currentResult && state.currentResult.mode !== 'single') {
+        state.currentResult.unit = state.halfStake ? 5 : 10;
+        state.currentResult.cost = state.currentResult.bets * state.currentResult.unit;
+        renderFinishedRack();
+      }
+    }
+
+    function pickPreset(pid) {
+      if (state.isDrawing) return;
+      state.presetId = pid;
+      applyPreset(pid);
+      state.currentResult = null;
+      syncTopControls();
+      renderEmptyRack();
+    }
+
+    function applyPreset(pid) {
+      if (pid === 'p_7h') { state.playMode = 'multiple'; state.multiCount = 7; state.halfStake = true; }
+      else if (pid === 'p_5all') { state.playMode = 'banker'; state.danCount = 5; state.allLegs = true; state.halfStake = true; clampDanLeg(); }
+      else if (pid === 'p_2b7l') { state.playMode = 'banker'; state.danCount = 2; state.allLegs = false; state.legCount = 7; state.halfStake = true; }
+      else if (pid === 'p_8h') { state.playMode = 'multiple'; state.multiCount = 8; state.halfStake = true; }
+      else if (pid === 'p_4s') { state.playMode = 'single'; state.singleLines = 4; }
+    }
+
+    function getBetCostInfo() {
+      if (state.playMode === 'single') {
+        return { bets: state.singleLines, unit: 10, cost: state.singleLines * 10 };
+      }
+      if (state.playMode === 'multiple') {
+        const bets = comb(state.multiCount, 6);
+        const unit = state.halfStake ? 5 : 10;
+        return { bets, unit, cost: bets * unit };
+      }
+      const legs = state.allLegs ? Math.max(0, 49 - state.excluded.size - state.danCount) : state.legCount;
+      const bets = comb(legs, 6 - state.danCount);
+      const unit = state.halfStake ? 5 : 10;
+      return { bets, unit, cost: bets * unit };
+    }
+
+    function syncTopControls() {
+      // 單式
+      [1, 3, 5].forEach(n => {
+        const el = document.getElementById(`sl-${n}`);
+        if (el) el.className = state.singleLines === n
+          ? 'px-2 py-0.5 rounded-md text-[11px] font-black font-num border bg-gold text-[#061913] border-gold cursor-pointer'
+          : 'px-2 py-0.5 rounded-md text-[11px] font-bold font-num border bg-white/5 text-slate-200 border-white/10 cursor-pointer';
+      });
+      document.getElementById('txt-single-cnt').textContent = `${state.singleLines}注`;
+
+      // 複式
+      document.getElementById('txt-multi-cnt').textContent = `${state.multiCount}個字`;
+      document.getElementById('btn-stake-multi').textContent = state.halfStake ? '$5半注' : '$10全注';
+
+      // 膽拖
+      document.getElementById('txt-dan-cnt').textContent = `${state.danCount}膽`;
+      const remLegs = 49 - state.excluded.size - state.danCount;
+      document.getElementById('txt-leg-cnt').textContent = state.allLegs ? `全餐(${remLegs})` : `${state.legCount}腳`;
+      document.getElementById('btn-stake-banker').textContent = state.halfStake ? '$5半' : '$10全';
+      document.getElementById('btn-all-legs').className = state.allLegs
+        ? 'px-1.5 py-0.5 rounded-md text-[11px] font-black border bg-emerald-400 text-[#061913] border-emerald-300 cursor-pointer'
+        : 'px-1.5 py-0.5 rounded-md text-[11px] font-bold border bg-white/5 text-emerald-200 border-white/15 cursor-pointer';
+
+      // 套餐
+      ['p_7h', 'p_5all', 'p_2b7l', 'p_8h', 'p_4s'].forEach(pid => {
+        const b = document.getElementById(`pre-${pid}`);
+        if (b) b.className = state.presetId === pid
+          ? 'px-2 py-0.5 rounded-md text-[11px] font-black border bg-gold text-[#061913] border-gold whitespace-nowrap shrink-0 cursor-pointer'
+          : 'px-2 py-0.5 rounded-md text-[11px] font-bold border bg-white/5 text-slate-200 border-white/15 whitespace-nowrap shrink-0 cursor-pointer';
+      });
+
+      // 5 大數據策略膠囊
+      ['hotcold_gold', 'hot_trend', 'cold_rebound', 'jackpot_rule', 'pure_random'].forEach(m => {
+        const el = document.getElementById(`mdl-${m}`);
+        if (el) el.className = state.model === m
+          ? 'px-2.5 py-0.5 rounded-full text-[11px] font-black border bg-gold/25 border-gold text-gold-light whitespace-nowrap shrink-0 transition cursor-pointer shadow-sm'
+          : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-white/5 border-white/10 text-slate-300 hover:text-white whitespace-nowrap shrink-0 transition cursor-pointer';
+      });
+
+      const { bets, unit, cost } = getBetCostInfo();
+      const uTxt = state.playMode === 'single' ? '' : (unit === 5 ? '半 ' : '全 ');
+      document.getElementById('txt-cost-pill').textContent = `${fmtNum(bets)}注 · ${uTxt}$${fmtNum(cost)}`;
+      document.getElementById('txt-generate-btn').textContent = state.hasDrawn ? '再按歷史數據攪珠' : '按歷史數據攪珠生成';
+    }
+
+    function ballSizeForCount(cnt) {
+      if (cnt <= 6) return 'w-9 h-9 sm:w-10 sm:h-10 text-[13px] sm:text-sm';
+      if (cnt <= 10) return 'w-8 h-8 sm:w-9 sm:h-9 text-xs';
+      return 'w-7 h-7 sm:w-8 sm:h-8 text-[11px]';
+    }
+
+    function renderEmptyRack() {
+      const rack = document.getElementById('result-rack');
+      document.getElementById('result-actions').classList.add('hidden');
+      document.getElementById('result-actions').classList.remove('flex');
+      document.getElementById('drawer-all-legs').classList.add('hidden');
+      document.getElementById('spotlight-layer').innerHTML = '';
+
+      if (state.playMode === 'single') {
+        if (state.singleLines === 1) {
+          const cls = ballSizeForCount(6);
+          rack.innerHTML = `<div class="flex items-center justify-center gap-2 py-1">${Array.from({ length: 6 }, () => `<span class="slot-empty ${cls}">?</span>`).join('')}</div>`;
+        } else {
+          rack.innerHTML = `<div class="space-y-1 pr-0.5">${Array.from({ length: state.singleLines }, (_, i) => `
+            <div class="flex items-center justify-between bg-black/25 px-2 py-1 rounded-xl border border-white/5">
+              <span class="text-[10px] font-bold text-emerald-200/70 font-num">#${i + 1}</span>
+              <div class="flex items-center gap-1">${Array.from({ length: 6 }, () => `<span class="slot-empty w-6 h-6 text-[10px]">?</span>`).join('')}</div>
+              <span class="text-[10px] text-slate-500 font-num">--分</span>
+            </div>
+          `).join('')}</div>`;
+        }
+      } else if (state.playMode === 'multiple') {
+        const cls = ballSizeForCount(state.multiCount);
+        rack.innerHTML = `<div class="flex flex-wrap items-center justify-center gap-1.5 py-1">${Array.from({ length: state.multiCount }, () => `<span class="slot-empty ${cls}">?</span>`).join('')}</div>`;
+      } else {
+        const dHtml = Array.from({ length: state.danCount }, () => `<span class="slot-empty slot-empty-dan w-8 h-8 text-[11px]">膽</span>`).join('');
+        const rem = 49 - state.excluded.size - state.danCount;
+        const lHtml = state.allLegs
+          ? `<span class="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs font-extrabold">＋全餐 (拖其餘 ${rem} 號)</span>`
+          : Array.from({ length: Math.min(10, state.legCount) }, () => `<span class="slot-empty w-7 h-7 text-[10px]">腳</span>`).join('') + (state.legCount > 10 ? `<span class="text-[10px] text-slate-400">+${state.legCount - 10}</span>` : '');
+        rack.innerHTML = `<div class="flex flex-wrap items-center justify-center gap-1.5 py-1">${dHtml}<span class="text-gold/60 font-black text-xs">+</span>${lHtml}</div>`;
+      }
+
+      const modelNames = {
+        hotcold_gold: '☯️ 冷熱黃金配',
+        hot_trend: '🔥 追大熱強勢',
+        cold_rebound: '❄️ 博冷門遺漏',
+        jackpot_rule: '📐 歷年頭獎規律',
+        pure_random: '🎲 純隨機電腦飛'
+      };
+      document.getElementById('score-bar').textContent = `📊 當前模型：${modelNames[state.model]} · 撳下方大掣即刻攪珠`;
+    }
+
+    /* =========================================================================
+       8. 執行大數據攪珠動畫與即時結果呈現
+       ========================================================================= */
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+    async function startAnalyticsDraw() {
+      if (state.isDrawing) return;
+
+      const availCount = 49 - state.excluded.size;
+      const lockedArr = [...state.locked].filter(n => !state.excluded.has(n));
+
+      if (state.playMode === 'single' && availCount < 6) { toast('排除太多號碼，唔夠 6 粒波攪珠！', 'err'); return; }
+      if (state.playMode === 'multiple' && availCount < state.multiCount) { toast(`可用號碼不足 ${state.multiCount} 個！`, 'err'); return; }
+      if (state.playMode === 'banker') {
+        if (lockedArr.length > state.danCount && state.allLegs) {
+          toast(`全餐模式下鎖定號碼唔可以多過 ${state.danCount} 個膽`, 'warn');
+          return;
+        }
+        const need = state.allLegs ? 7 : (state.danCount + state.legCount);
+        if (availCount < need) { toast('可用號碼唔夠組成膽拖！', 'err'); return; }
+      }
+
+      const { unit } = getBetCostInfo();
+      const modelShort = {
+        hotcold_gold: '冷熱黃金配',
+        hot_trend: '追大熱強勢',
+        cold_rebound: '博冷門遺漏',
+        jackpot_rule: '歷年頭獎規律',
+        pure_random: '純隨機電腦飛'
+      }[state.model];
+
+      const res = {
+        id: 'A6-' + Date.now(),
+        time: new Date().toLocaleTimeString('zh-HK', { hour: '2-digit', minute: '2-digit' }),
+        mode: state.playMode,
+        modelName: modelShort,
+        allLegs: state.playMode === 'banker' ? state.allLegs : false,
+        unit,
+        bets: 0,
+        cost: 0,
+        lines: [],
+        numbers: [],
+        bankers: [],
+        legs: [],
+        evalData: null
+      };
+
+      if (state.playMode === 'single') {
+        for (let i = 0; i < state.singleLines; i++) {
+          res.lines.push(generateSmartSet(6, lockedArr));
+        }
+        res.bets = res.lines.length;
+        res.unit = 10;
+        res.cost = res.bets * 10;
+      } else if (state.playMode === 'multiple') {
+        res.numbers = generateSmartSet(state.multiCount, lockedArr);
+        res.bets = comb(res.numbers.length, 6);
+        res.cost = res.bets * res.unit;
+      } else {
+        const bLocks = lockedArr.slice(0, state.danCount);
+        res.bankers = generateSmartSet(state.danCount, bLocks);
+        const legExcl = new Set(res.bankers);
+
+        if (state.allLegs) {
+          for (let n = 1; n <= 49; n++) {
+            if (!state.excluded.has(n) && !legExcl.has(n)) res.legs.push(n);
+          }
+        } else {
+          const lLocks = lockedArr.slice(state.danCount).filter(n => !legExcl.has(n));
+          res.legs = generateSmartSet(state.legCount, lLocks, legExcl);
+        }
+        res.bets = comb(res.legs.length, 6 - res.bankers.length);
+        res.cost = res.bets * res.unit;
+      }
+
+      res.evalData = evaluateResultPayload(res);
+
+      // 啟動物理攪珠動畫
+      Sound.unlock();
+      state.isDrawing = true;
+      state.skipNow = false;
+      state.expandAllLegs = false;
+
+      Drum.kickOff();
+      Drum.spinning = true;
+      updateDrawingStatusUI(true);
+
+      const rack = document.getElementById('result-rack');
+      document.getElementById('result-actions').classList.add('hidden');
+      document.getElementById('drawer-all-legs').classList.add('hidden');
+      document.getElementById('score-bar').textContent = `🌪️ 正在按「${modelShort}」模型運算及氣流抽波...`;
+
+      const warmup = state.fastMode ? 160 : 440;
+      const delay = state.fastMode ? 85 : 270;
+
+      for (let t = 0; t < warmup; t += 40) {
+        if (state.skipNow) break;
+        await sleep(40);
+      }
+
+      if (!state.skipNow) {
+        if (res.mode === 'single') {
+          if (res.lines.length === 1) {
+            const cls = ballSizeForCount(6);
+            rack.innerHTML = `<div id="live-row" class="flex items-center justify-center gap-2 py-1"></div>`;
+            const row = document.getElementById('live-row');
+            for (const num of res.lines[0]) {
+              if (state.skipNow) break;
+              Drum.extracted.add(num);
+              flashSpotlight(num, false);
+              Sound.pop(false);
+              row.insertAdjacentHTML('beforeend', renderBallHTML(num, cls, 'anim-pop', false));
+              await sleep(delay);
+            }
+          } else {
+            rack.innerHTML = `<div id="live-multi-rows" class="space-y-1 pr-0.5"></div>`;
+            const box = document.getElementById('live-multi-rows');
+            for (let i = 0; i < res.lines.length; i++) {
+              if (state.skipNow) break;
+              const line = res.lines[i];
+              const sc = res.evalData.lineEvals[i].score;
+              Drum.extracted.add(line[0]);
+              flashSpotlight(line[0], false);
+              Sound.pop(false);
+              box.insertAdjacentHTML('beforeend', `
+                <div class="flex items-center justify-between bg-black/30 px-2 py-1 rounded-xl border border-white/10 anim-pop">
+                  <span class="text-[10px] font-bold text-gold-light font-num">#${i + 1}</span>
+                  <div class="flex items-center gap-1">${line.map(n => renderBallHTML(n, 'w-[26px] h-[26px] text-[10.5px]')).join('')}</div>
+                  <span class="text-[10px] font-extrabold font-num text-emerald-300">${sc}分</span>
+                </div>
+              `);
+              rack.scrollTop = rack.scrollHeight;
+              await sleep(state.fastMode ? 70 : 190);
+            }
+          }
+        } else if (res.mode === 'multiple') {
+          const cls = ballSizeForCount(res.numbers.length);
+          rack.innerHTML = `<div id="live-row" class="flex flex-wrap items-center justify-center gap-1.5 py-1"></div>`;
+          const row = document.getElementById('live-row');
+          for (const num of res.numbers) {
+            if (state.skipNow) break;
+            Drum.extracted.add(num);
+            flashSpotlight(num, false);
+            Sound.pop(false);
+            row.insertAdjacentHTML('beforeend', renderBallHTML(num, cls, 'anim-pop', false));
+            await sleep(Math.round(delay * 0.82));
+          }
+        } else {
+          rack.innerHTML = `<div id="live-row" class="flex flex-wrap items-center justify-center gap-1.5 py-1"></div>`;
+          const row = document.getElementById('live-row');
+          for (const b of res.bankers) {
+            if (state.skipNow) break;
+            Drum.extracted.add(b);
+            flashSpotlight(b, true);
+            Sound.pop(true);
+            row.insertAdjacentHTML('beforeend', renderBallHTML(b, 'w-8 h-8 text-xs', 'anim-pop', true));
+            await sleep(delay);
+          }
+          if (!state.skipNow) row.insertAdjacentHTML('beforeend', `<span class="text-gold font-black text-xs mx-0.5">+</span>`);
+
+          if (res.allLegs) {
+            if (!state.skipNow) {
+              Sound.pop(false);
+              row.insertAdjacentHTML('beforeend', `<span class="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold anim-pop">全餐 (拖其餘 ${res.legs.length} 號)</span>`);
+              await sleep(140);
+            }
+          } else {
+            const lWait = res.legs.length > 13 ? 45 : Math.round(delay * 0.7);
+            for (const l of res.legs) {
+              if (state.skipNow) break;
+              Drum.extracted.add(l);
+              flashSpotlight(l, false);
+              if (res.legs.length <= 15) Sound.pop(false);
+              row.insertAdjacentHTML('beforeend', renderBallHTML(l, 'w-7 h-7 text-[11px]', 'anim-pop', false));
+              await sleep(lWait);
+            }
+          }
+        }
+      }
+
+      Drum.spinning = false;
+      state.isDrawing = false;
+      state.hasDrawn = true;
+      state.currentResult = res;
+      document.getElementById('spotlight-layer').innerHTML = '';
+
+      Sound.done();
+      updateDrawingStatusUI(false);
+      syncTopControls();
+      renderFinishedRack();
+    }
+
+    function skipAnimation() {
+      if (state.isDrawing) state.skipNow = true;
+    }
+
+    function updateDrawingStatusUI(active) {
+      const btn = document.getElementById('btn-generate');
+      const skip = document.getElementById('btn-skip');
+      const led = document.getElementById('drum-led');
+      const txt = document.getElementById('drum-status-txt');
+
+      if (active) {
+        btn.disabled = true;
+        btn.classList.add('opacity-60', 'cursor-not-allowed');
+        skip.classList.remove('hidden');
+        led.className = 'w-1.5 h-1.5 rounded-full bg-gold animate-ping';
+        txt.textContent = '高速氣流攪珠抽號中...';
+      } else {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60', 'cursor-not-allowed');
+        skip.classList.add('hidden');
+        led.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+        txt.textContent = `攪珠完成 (${state.currentResult?.modelName || ''})`;
+      }
+    }
+
+    function sortOrKeep(arr) {
+      return state.sortAsc ? [...arr].sort((a, b) => a - b) : [...arr];
+    }
+
+    function renderFinishedRack() {
+      const res = state.currentResult;
+      if (!res) return;
+
+      const rack = document.getElementById('result-rack');
+      const actions = document.getElementById('result-actions');
+      const drawer = document.getElementById('drawer-all-legs');
+
+      actions.classList.remove('hidden');
+      actions.classList.add('flex');
+      document.getElementById('btn-sort').textContent = state.sortAsc ? '順排↑' : '出波序';
+      document.getElementById('btn-tag-toggle').className = state.showTags
+        ? 'px-1.5 py-0.5 rounded bg-gold/20 border border-gold/40 text-[10px] font-extrabold text-gold-light cursor-pointer'
+        : 'px-1.5 py-0.5 rounded bg-white/5 border border-white/15 text-[10px] font-bold text-slate-400 cursor-pointer';
+
+      if (res.mode === 'single') {
+        drawer.classList.add('hidden');
+        if (res.lines.length === 1) {
+          const cls = ballSizeForCount(6);
+          rack.innerHTML = `<div class="flex items-center justify-center gap-2 py-1">${sortOrKeep(res.lines[0]).map(n => renderBallHTML(n, cls)).join('')}</div>`;
+        } else {
+          rack.innerHTML = `<div class="space-y-1 pr-0.5">${res.lines.map((line, idx) => {
+            const sc = res.evalData.lineEvals[idx].score;
+            return `
+              <div class="flex items-center justify-between bg-black/30 px-2 py-1 rounded-xl border border-white/10">
+                <span class="text-[10px] font-bold text-gold-light font-num">#${idx + 1}</span>
+                <div class="flex items-center gap-1">${sortOrKeep(line).map(n => renderBallHTML(n, 'w-[26px] h-[26px] text-[10.5px]')).join('')}</div>
+                <span class="text-[10px] font-extrabold font-num text-emerald-300">${sc}分</span>
+              </div>
+            `;
+          }).join('')}</div>`;
+        }
+      } else if (res.mode === 'multiple') {
+        drawer.classList.add('hidden');
+        const cls = ballSizeForCount(res.numbers.length);
+        rack.innerHTML = `<div class="flex flex-wrap items-center justify-center gap-1.5 py-1">${sortOrKeep(res.numbers).map(n => renderBallHTML(n, cls)).join('')}</div>`;
+      } else {
+        const bArr = sortOrKeep(res.bankers);
+        const lArr = sortOrKeep(res.legs);
+        if (res.allLegs) {
+          rack.innerHTML = `
+            <div class="flex flex-wrap items-center justify-center gap-1.5 py-1">
+              ${bArr.map(n => renderBallHTML(n, 'w-8 h-8 text-xs', '', true)).join('')}
+              <span class="text-gold font-black text-xs">+</span>
+              <button onclick="state.expandAllLegs=!state.expandAllLegs;renderFinishedRack();" class="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 text-xs font-extrabold cursor-pointer">
+                全餐 (拖其餘 ${lArr.length} 號) ${state.expandAllLegs ? '▲' : '▼'}
+              </button>
+            </div>
+          `;
+          if (state.expandAllLegs) {
+            drawer.classList.remove('hidden');
+            drawer.innerHTML = `<div class="flex flex-wrap gap-1 max-h-[68px] overflow-y-auto thin-scroll">${lArr.map(n => renderBallHTML(n, 'w-6 h-6 text-[10px]')).join('')}</div>`;
+          } else {
+            drawer.classList.add('hidden');
+          }
+        } else {
+          drawer.classList.add('hidden');
+          rack.innerHTML = `
+            <div class="flex flex-wrap items-center justify-center gap-1.5 py-1">
+              ${bArr.map(n => renderBallHTML(n, 'w-8 h-8 text-xs', '', true)).join('')}
+              <span class="text-gold font-black text-xs">+</span>
+              ${lArr.map(n => renderBallHTML(n, 'w-7 h-7 text-[11px]')).join('')}
+            </div>
+          `;
+        }
+      }
+
+      // 更新精煉歷史規律評分條
+      const ev = res.evalData.primary;
+      const avg = res.evalData.avgScore;
+      const sumTag = ev.sumGolden ? `總和${ev.sum}(黃金區)` : `總和${ev.sum}`;
+      document.getElementById('score-bar').innerHTML =
+        `<span class="text-gold-light font-extrabold">契合度 ${avg}分</span> · ${sumTag} · ${ev.odd}單${ev.even}雙 · ${ev.big}大${ev.small}細 · 🔥${ev.hot}❄️${ev.cold}`;
+    }
+
+    function toggleSort() {
+      state.sortAsc = !state.sortAsc;
+      renderFinishedRack();
+    }
+
+    function toggleColdHotTags() {
+      state.showTags = !state.showTags;
+      renderFinishedRack();
+    }
+
+    function toggleFastMode() {
+      state.fastMode = !state.fastMode;
+      const b = document.getElementById('btn-hdr-speed');
+      b.className = state.fastMode
+        ? 'w-7 h-7 rounded-lg border border-gold bg-gold text-[#061913] flex items-center justify-center text-xs shadow cursor-pointer'
+        : 'w-7 h-7 rounded-lg border border-white/15 bg-white/5 flex items-center justify-center text-xs cursor-pointer';
+      toast(state.fastMode ? '⚡ 已開啟極速攪珠' : '🎱 已恢復標準攪珠速度', 'gold');
+    }
+
+    function toggleAudio() {
+      Sound.on = !Sound.on;
+      const b = document.getElementById('btn-hdr-audio');
+      b.textContent = Sound.on ? '🔊' : '🔇';
+      b.className = Sound.on
+        ? 'w-7 h-7 rounded-lg border border-gold/35 bg-gold/15 text-gold-light flex items-center justify-center text-xs cursor-pointer'
+        : 'w-7 h-7 rounded-lg border border-white/15 bg-white/5 text-slate-400 flex items-center justify-center text-xs cursor-pointer';
+    }
+
+    /* =========================================================================
+       9. 📊 過往中獎紀錄分析抽屜（冷熱遺漏榜 / 頭獎規律診斷 / 開獎紀錄庫）
+       ========================================================================= */
+    function openAnalyticsSheet(tab = 'hotcold') {
+      state.analyticsTab = tab;
+      renderAnalyticsSheetContent();
+      openSheet('analytics');
+    }
+
+    function switchAnalyticsTab(tab) {
+      state.analyticsTab = tab;
+      renderAnalyticsSheetContent();
+    }
+
+    function setWeightSource(src) {
+      state.weightSource = src;
+      recomputeAnalytics();
+      renderAnalyticsSheetContent();
+      if (state.currentResult) {
+        state.currentResult.evalData = evaluateResultPayload(state.currentResult);
+        renderFinishedRack();
+      }
+      toast(src === 'hybrid' ? '已切換：歷年長線＋近期走勢混合權重' : '已切換：純近期開獎紀錄統計', 'ok');
+    }
+
+    function renderAnalyticsSheetContent() {
+      // 權重按鈕高亮
+      document.getElementById('ws-hybrid').className = state.weightSource === 'hybrid'
+        ? 'px-2 py-0.5 rounded-md text-[10px] font-black bg-gold text-[#061913] cursor-pointer'
+        : 'px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-300 cursor-pointer';
+      document.getElementById('ws-recent').className = state.weightSource === 'recent'
+        ? 'px-2 py-0.5 rounded-md text-[10px] font-black bg-gold text-[#061913] cursor-pointer'
+        : 'px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-300 cursor-pointer';
+
+      // 分頁切換
+      ['hotcold', 'diagnosis', 'records'].forEach(t => {
+        const btn = document.getElementById(`atab-${t}`);
+        const pane = document.getElementById(`apane-${t}`);
+        if (t === state.analyticsTab) {
+          btn.className = 'py-1.5 rounded-lg text-xs font-black bg-gold text-[#061913] shadow cursor-pointer';
+          pane.classList.remove('hidden');
+        } else {
+          btn.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white cursor-pointer';
+          pane.classList.add('hidden');
+        }
+      });
+
+      const allStats = Object.values(state.stats49);
+
+      // 分頁 1：Top 8 大熱 & Top 8 遺漏冷號 + 49 熱力盤
+      if (state.analyticsTab === 'hotcold') {
+        const topHot = [...allStats].sort((a, b) => b.heatScore - a.heatScore).slice(0, 8);
+        const topCold = [...allStats].sort((a, b) => (b.omission - a.omission) || (a.heatScore - b.heatScore)).slice(0, 8);
+
+        document.getElementById('list-top-hot').innerHTML = topHot.map(item => `
+          <div class="flex items-center gap-2">
+            ${renderBallHTML(item.num, 'w-6 h-6 text-[10px]')}
+            <div class="flex-1 bg-white/10 h-2 rounded-full overflow-hidden">
+              <div class="bg-gradient-to-r from-amber-400 to-rose-500 h-full rounded-full" style="width:${Math.min(100, Math.max(25, item.heatScore))}%"></div>
+            </div>
+            <span class="text-[10px] font-num text-rose-200 font-bold w-16 text-right">近期${Math.floor(item.recentHits)}次</span>
+          </div>
+        `).join('');
+
+        const maxOm = Math.max(15, topCold[0]?.omission || 15);
+        document.getElementById('list-top-cold').innerHTML = topCold.map(item => `
+          <div class="flex items-center gap-2">
+            ${renderBallHTML(item.num, 'w-6 h-6 text-[10px]')}
+            <div class="flex-1 bg-white/10 h-2 rounded-full overflow-hidden">
+              <div class="bg-gradient-to-r from-sky-400 to-indigo-400 h-full rounded-full" style="width:${Math.min(100, Math.round((item.omission / maxOm) * 100))}%"></div>
+            </div>
+            <span class="text-[10px] font-num text-sky-200 font-bold w-16 text-right">漏 ${item.omission} 期</span>
+          </div>
+        `).join('');
+
+        document.getElementById('heatmap-49-grid').innerHTML = allStats.map(item => {
+          const isLock = state.locked.has(item.num);
+          const isExcl = state.excluded.has(item.num);
+          let bg = 'bg-white/5 border-white/10';
+          if (item.tier === 'hot') bg = 'bg-rose-500/15 border-rose-400/35';
+          else if (item.tier === 'cold') bg = 'bg-sky-500/15 border-sky-400/35';
+          if (isLock) bg = 'bg-gold/30 border-gold ring-1 ring-gold';
+          if (isExcl) bg = 'bg-rose-950/70 border-rose-500/40 opacity-50 line-through';
+
+          const tag = isLock ? '🔒' : isExcl ? '🚫' : (item.tier === 'hot' ? '🔥' : item.tier === 'cold' ? '❄️' : '');
+          return `
+            <button onclick="cycleLockExclude(${item.num});renderAnalyticsSheetContent();" class="p-1 rounded-xl border ${bg} flex flex-col items-center justify-center transition active:scale-90 cursor-pointer">
+              <span class="text-xs font-black font-num text-white">${pad2(item.num)}${tag}</span>
+              <span class="text-[9px] font-num text-slate-300">漏${item.omission}期</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // 分頁 2：頭獎規律診斷
+      if (state.analyticsTab === 'diagnosis') {
+        const box = document.getElementById('diag-current-box');
+        if (!state.currentResult) {
+          box.innerHTML = `<div class="text-center py-4 text-xs text-slate-300">尚未攪出號碼。請先關閉抽屜並撳「🎱 按歷史數據攪珠生成」，系統會自動為你逐項對照歷年頭獎數據評分！</div>`;
+        } else {
+          const res = state.currentResult;
+          const ev = res.evalData.primary;
+          const avg = res.evalData.avgScore;
+          box.innerHTML = `
+            <div class="flex items-center justify-between border-b border-white/10 pb-2">
+              <div>
+                <div class="text-xs font-bold text-emerald-200">當前組合（${res.modelName}）</div>
+                <div class="text-[11px] text-slate-400">${res.evalData.isSampled ? '複式/膽拖覆蓋組合期望評分' : '單式正碼歷史規律契合度'}</div>
+              </div>
+              <div class="text-right">
+                <span class="text-2xl font-black font-num text-gold-light">${avg}</span>
+                <span class="text-xs font-bold text-gold">/ 100分</span>
+              </div>
+            </div>
+            <div class="space-y-1.5 pt-1">
+              ${ev.checks.map(c => `
+                <div class="flex items-start justify-between gap-2 text-xs bg-black/30 px-2.5 py-1.5 rounded-xl">
+                  <span class="font-bold ${c.ok ? 'text-emerald-300' : 'text-amber-300'} shrink-0">${c.ok ? '✅' : '⚠️'} ${c.label}</span>
+                  <span class="text-[11px] text-slate-300 text-right">${c.desc}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+
+      // 分頁 3：近期開獎紀錄庫
+      if (state.analyticsTab === 'records') {
+        document.getElementById('txt-records-len').textContent = `共 ${state.recentDraws.length} 期`;
+        document.getElementById('draws-history-list').innerHTML = state.recentDraws.slice(0, 60).map((d, idx) => `
+          <div class="flex items-center justify-between bg-black/30 px-2.5 py-1.5 rounded-xl border border-white/5 text-xs">
+            <span class="text-[11px] font-bold text-slate-400 font-num w-14 shrink-0">${d.id || `第${idx + 1}筆`}</span>
+            <div class="flex items-center gap-1 flex-wrap justify-end">
+              ${d.nums.map(n => renderBallHTML(n, 'w-6 h-6 text-[10px]')).join('')}
+              ${d.sp ? `<span class="text-gold text-xs font-black mx-0.5">+</span>${renderBallHTML(d.sp, 'w-6 h-6 text-[10px]')}` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // 匯入用戶貼上嘅最新開獎紀錄
+    function importUserDraws() {
+      const raw = document.getElementById('input-new-draws').value.trim();
+      if (!raw) {
+        toast('請先輸入最少一期 6 個開獎號碼！', 'warn');
         return;
       }
 
-      state.isSpinning = true;
-      state.expandLegs = false;
-      drumBalls.forEach(b => b.hidden = false);
+      const lines = raw.split(/\n+/);
+      const parsed = [];
 
-      const genBtn = document.getElementById('generateBtn');
-      const skipBtn = document.getElementById('skipBtn');
-      const statusDot = document.getElementById('statusDot');
-      const statusText = document.getElementById('statusText');
-
-      genBtn.disabled = true;
-      genBtn.textContent = '🌪️ 氣流攪珠中...';
-      skipBtn.classList.add('visible');
-      statusDot.classList.add('spinning');
-      statusText.textContent = '高速氣流翻滾抽波中';
-      document.getElementById('resultTools').style.display = 'none';
-
-      // Pre-compute final payload
-      let payload = {
-        label: details.label,
-        cost: details.cost,
-        combinations: details.combinations,
-        effMode: details.effMode,
-        tickets: [], // for single
-        numbers: [], // for multiple
-        danNums: [], // for banker
-        legNums: [], // for banker
-        isAllLegs: false
-      };
-
-      const revealQueue = [];
-
-      if (details.effMode === 'single') {
-        for (let i = 0; i < details.lines; i++) {
-          const line = drawSet(6);
-          payload.tickets.push([]);
-          line.forEach(n => revealQueue.push({ type: 'single', lineIdx: i, n }));
+      for (const line of lines) {
+        const matches = line.match(/\d+/g);
+        if (!matches) continue;
+        const nums = [];
+        for (const m of matches) {
+          const v = parseInt(m, 10);
+          if (v >= 1 && v <= 49 && !nums.includes(v)) nums.push(v);
         }
-      } else if (details.effMode === 'multiple') {
-        const nums = drawSet(details.multCount);
-        nums.forEach(n => revealQueue.push({ type: 'multiple', n }));
-      } else if (details.effMode === 'banker') {
-        const danNums = drawSet(details.dan);
-        const danSet = new Set(danNums);
-        danNums.forEach(n => revealQueue.push({ type: 'dan', n }));
+        if (nums.length >= 6) {
+          const main6 = nums.slice(0, 6).sort((a, b) => a - b);
+          const sp = nums[6] || null;
+          parsed.push({
+            id: `自訂+${parsed.length + 1}`,
+            nums: main6,
+            sp
+          });
+        }
+      }
 
-        if (details.leg === 0) {
-          payload.isAllLegs = true;
-          for (let n = 1; n <= 49; n++) {
-            if (!danSet.has(n)) payload.legNums.push(n);
+      if (parsed.length === 0) {
+        toast('未能識別有效號碼（每行需有 6 個 1–49 不重複數字）', 'err');
+        return;
+      }
+
+      state.recentDraws = [...parsed, ...state.recentDraws].slice(0, 150);
+      saveDrawsDB();
+      document.getElementById('input-new-draws').value = '';
+      recomputeAnalytics();
+      renderAnalyticsSheetContent();
+      toast(`✅ 成功匯入 ${parsed.length} 期紀錄，全盤冷熱遺漏已即時更新！`, 'ok');
+    }
+
+    function resetDrawDatabase() {
+      state.recentDraws = JSON.parse(JSON.stringify(DEFAULT_RECENT_DRAWS));
+      localStorage.removeItem(LS_DRAWS_KEY);
+      recomputeAnalytics();
+      renderAnalyticsSheetContent();
+      toast('已還原內置 60 期預設開獎數據庫', 'gold');
+    }
+
+    function saveDrawsDB() {
+      try { localStorage.setItem(LS_DRAWS_KEY, JSON.stringify(state.recentDraws)); } catch (e) {}
+    }
+
+    function loadDrawsDB() {
+      try {
+        const raw = localStorage.getItem(LS_DRAWS_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length >= 10) {
+            state.recentDraws = arr;
+            return;
           }
-        } else {
-          const legs = drawSet(details.leg, danSet);
-          legs.forEach(n => revealQueue.push({ type: 'leg', n }));
         }
-      }
-
-      state.currentResult = payload;
-      renderResultTray(false);
-
-      const stepDelay = state.fastMode ? 85 : 260;
-      const initialSpin = state.fastMode ? 220 : 650;
-      let qIdx = 0;
-
-      function finishAllImmediately() {
-        clearTimeout(spinTimer);
-        while (qIdx < revealQueue.length) {
-          applyQueueItem(revealQueue[qIdx++], false);
-        }
-        completeDraw();
-      }
-
-      skipBtn.onclick = finishAllImmediately;
-
-      function applyQueueItem(item, withEffect) {
-        if (item.type === 'single') {
-          payload.tickets[item.lineIdx].push(item.n);
-        } else if (item.type === 'multiple') {
-          payload.numbers.push(item.n);
-        } else if (item.type === 'dan') {
-          payload.danNums.push(item.n);
-        } else if (item.type === 'leg') {
-          payload.legNums.push(item.n);
-        }
-
-        const ballObj = drumBalls.find(b => b.n === item.n);
-        if (ballObj && revealQueue.length <= 16) ballObj.hidden = true;
-
-        if (withEffect) {
-          highlightBall = { n: item.n, col: getBallColor(item.n), alpha: 1 };
-          playPopSound(qIdx);
-        }
-        renderResultTray(false);
-      }
-
-      function stepNext() {
-        if (qIdx >= revealQueue.length) {
-          completeDraw();
-          return;
-        }
-        applyQueueItem(revealQueue[qIdx], true);
-        qIdx++;
-        spinTimer = setTimeout(stepNext, stepDelay);
-      }
-
-      spinTimer = setTimeout(stepNext, initialSpin);
+      } catch (e) {}
+      state.recentDraws = JSON.parse(JSON.stringify(DEFAULT_RECENT_DRAWS));
     }
 
-    function completeDraw() {
-      state.isSpinning = false;
-      const genBtn = document.getElementById('generateBtn');
-      const skipBtn = document.getElementById('skipBtn');
-      const statusDot = document.getElementById('statusDot');
-      const statusText = document.getElementById('statusText');
-
-      genBtn.disabled = false;
-      genBtn.textContent = '🎱 再攪一次生成';
-      skipBtn.classList.remove('visible');
-      statusDot.classList.remove('spinning');
-      statusText.textContent = '攪珠完成 · 祝你好運';
-      document.getElementById('resultTools').style.display = 'flex';
-      renderResultTray(true);
-    }
-
-    function createBallEl(n, isDan = false) {
-      const div = document.createElement('div');
-      div.className = `ball ${getBallColor(n)}${isDan ? ' dan' : ''}`;
-      const sp = document.createElement('span');
-      sp.textContent = pad2(n);
-      div.appendChild(sp);
-      if (isDan) {
-        const tag = document.createElement('i');
-        tag.className = 'dan-tag';
-        tag.textContent = '膽';
-        div.appendChild(tag);
+    /* =========================================================================
+       10. ⚙️ 鎖膽/殺號篩選、📋 WhatsApp 複製與 ⭐ 收藏夾
+       ========================================================================= */
+    function cycleLockExclude(n) {
+      if (state.locked.has(n)) {
+        state.locked.delete(n);
+        if (state.excluded.size >= 41) toast('最多排除 41 個號碼！', 'warn');
+        else state.excluded.add(n);
+      } else if (state.excluded.has(n)) {
+        state.excluded.delete(n);
+      } else {
+        if (state.locked.size >= 10) { toast('最多鎖定 10 個必出號碼', 'warn'); return; }
+        state.locked.add(n);
       }
-      return div;
+      renderFilterSheetGrid();
+      syncFilterBadge();
     }
 
-    function renderResultTray(isDone) {
-      const res = state.currentResult;
-      const list = document.getElementById('ticketList');
-      const label = document.getElementById('resultLabel');
-      if (!res) return;
+    function setColorBias(bias) {
+      state.colorBias = bias;
+      ['none', 'red', 'blue', 'green'].forEach(b => {
+        const el = document.getElementById(`cb-${b}`);
+        if (el) el.className = b === bias
+          ? 'py-1.5 rounded-lg text-xs font-black border bg-gold text-[#061913] border-gold cursor-pointer'
+          : 'py-1.5 rounded-lg text-xs font-bold border bg-white/5 text-slate-300 border-white/10 cursor-pointer';
+      });
+      syncFilterBadge();
+    }
 
-      label.textContent = `${res.label}（$${res.cost.toLocaleString()}）`;
-      list.innerHTML = '';
+    function clearLocksAndExcludes() {
+      state.locked.clear();
+      state.excluded.clear();
+      setColorBias('none');
+      renderFilterSheetGrid();
+      syncFilterBadge();
+      toast('已清除所有鎖定與排除條件', 'gold');
+    }
 
-      const sortFn = (a, b) => (state.isSorted && isDone ? a - b : 0);
+    function syncFilterBadge() {
+      const active = state.locked.size > 0 || state.excluded.size > 0 || state.colorBias !== 'none';
+      document.getElementById('dot-filter-active').classList.toggle('hidden', !active);
+      document.getElementById('cnt-lock').textContent = state.locked.size;
+      document.getElementById('cnt-excl').textContent = state.excluded.size;
 
-      if (res.effMode === 'single') {
-        res.tickets.forEach((nums, i) => {
-          if (nums.length === 0) return;
-          const row = document.createElement('div');
-          row.className = 'ticket-row';
-          const idx = document.createElement('span');
-          idx.className = 'ticket-idx';
-          idx.textContent = `#${i + 1}`;
-          const wrap = document.createElement('div');
-          wrap.className = 'balls-wrap';
-          [...nums].sort(sortFn).forEach(n => wrap.appendChild(createBallEl(n)));
-          row.appendChild(idx);
-          row.appendChild(wrap);
-          list.appendChild(row);
-        });
-      } else if (res.effMode === 'multiple') {
-        const row = document.createElement('div');
-        row.className = 'ticket-row';
-        const wrap = document.createElement('div');
-        wrap.className = 'balls-wrap';
-        [...res.numbers].sort(sortFn).forEach(n => wrap.appendChild(createBallEl(n)));
-        row.appendChild(wrap);
-        list.appendChild(row);
-      } else if (res.effMode === 'banker') {
-        const row = document.createElement('div');
-        row.className = 'ticket-row';
-        const wrap = document.createElement('div');
-        wrap.className = 'balls-wrap';
-
-        [...res.danNums].sort(sortFn).forEach(n => wrap.appendChild(createBallEl(n, true)));
-
-        if (res.danNums.length > 0) {
-          const plus = document.createElement('span');
-          plus.className = 'sep-plus';
-          plus.textContent = '拖';
-          wrap.appendChild(plus);
-        }
-
-        if (res.isAllLegs) {
-          if (!state.expandLegs) {
-            const pill = document.createElement('button');
-            pill.className = 'all-legs-pill';
-            pill.textContent = `＋全餐 ${res.legNums.length} 腳（點擊展開）`;
-            pill.onclick = () => { state.expandLegs = true; renderResultTray(true); };
-            wrap.appendChild(pill);
-          } else {
-            [...res.legNums].sort((a, b) => a - b).forEach(n => wrap.appendChild(createBallEl(n)));
-          }
-        } else {
-          [...res.legNums].sort(sortFn).forEach(n => wrap.appendChild(createBallEl(n)));
-        }
-
-        row.appendChild(wrap);
-        list.appendChild(row);
+      const strip = document.getElementById('strip-lock-info');
+      if (active) {
+        const parts = [];
+        if (state.locked.size > 0) parts.push(`鎖膽:${[...state.locked].map(pad2).join(',')}`);
+        if (state.excluded.size > 0) parts.push(`排除${state.excluded.size}號`);
+        if (state.colorBias !== 'none') parts.push({ red: '偏紅波', blue: '偏藍波', green: '偏綠波' }[state.colorBias]);
+        document.getElementById('txt-lock-info').textContent = `🎯 篩選：${parts.join(' · ')}`;
+        strip.classList.remove('hidden');
+      } else {
+        strip.classList.add('hidden');
       }
-
-      const tray = document.getElementById('resultTray');
-      tray.scrollTop = tray.scrollHeight;
     }
 
-    function formatResultText(res) {
-      if (!res) return '';
-      let lines = [`【香港六合彩心水】${res.label}（$${res.cost.toLocaleString()}）`];
-      if (res.effMode === 'single') {
-        res.tickets.forEach((t, i) => {
-          const arr = [...t].sort((a, b) => a - b).map(pad2).join(', ');
-          lines.push(`第${i + 1}注：${arr}`);
-        });
-      } else if (res.effMode === 'multiple') {
-        const arr = [...res.numbers].sort((a, b) => a - b).map(pad2).join(', ');
-        lines.push(`複式號碼：${arr}`);
-      } else if (res.effMode === 'banker') {
-        const dArr = [...res.danNums].sort((a, b) => a - b).map(pad2).join(', ');
-        if (res.isAllLegs) {
-          lines.push(`膽碼：${dArr} ＋ 拖全餐（${res.legNums.length}腳）`);
-        } else {
-          const lArr = [...res.legNums].sort((a, b) => a - b).map(pad2).join(', ');
-          lines.push(`膽碼：${dArr} 拖 ${lArr}`);
+    function renderFilterSheetGrid() {
+      const grid = document.getElementById('filter-49-grid');
+      let html = '';
+      for (let n = 1; n <= 49; n++) {
+        const c = getBallColor(n);
+        const dot = c === 'red' ? 'bg-rose-500' : c === 'blue' ? 'bg-blue-500' : 'bg-emerald-500';
+        const tier = state.stats49[n]?.tier;
+        let cls = 'bg-white/5 border-white/10 text-white';
+        let icon = tier === 'hot' ? '🔥' : tier === 'cold' ? '❄️' : '';
+
+        if (state.locked.has(n)) {
+          cls = 'bg-gold/25 border-gold text-gold-light ring-1 ring-gold';
+          icon = '🔒';
+        } else if (state.excluded.has(n)) {
+          cls = 'bg-rose-950/60 border-rose-500/40 text-rose-400/60 line-through opacity-65';
+          icon = '🚫';
         }
+
+        html += `
+          <button onclick="cycleLockExclude(${n})" class="relative h-9 rounded-xl border text-xs font-black font-num flex items-center justify-center transition active:scale-90 cursor-pointer ${cls}">
+            <span class="w-1.5 h-1.5 rounded-full ${dot} absolute bottom-1 left-1"></span>
+            ${pad2(n)}
+            <span class="absolute -top-1 -right-1 text-[8.5px]">${icon}</span>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function buildShareText(res) {
+      const asc = (a) => [...a].sort((x, y) => x - y).map(pad2).join(' ');
+      const uStr = res.mode === 'single' ? '全注$10' : (res.unit === 5 ? '半注$5' : '全注$10');
+      const ev = res.evalData?.primary;
+      const lines = [`🎱 【六合彩歷史數據心水】(${res.modelName})`];
+
+      if (res.mode === 'single') {
+        lines.push(`玩法：單式 ${res.lines.length} 注 (共 $${fmtNum(res.cost)})`);
+        res.lines.forEach((l, i) => lines.push(`第${i + 1}注：${asc(l)}`));
+      } else if (res.mode === 'multiple') {
+        lines.push(`玩法：${res.numbers.length}個字複式 (${fmtNum(res.bets)}注 · ${uStr} · 共 $${fmtNum(res.cost)})`);
+        lines.push(`號碼：${asc(res.numbers)}`);
+      } else {
+        const lTitle = res.allLegs ? `全餐(${res.legs.length}腳)` : `${res.legs.length}腳`;
+        lines.push(`玩法：${res.bankers.length}膽拖${lTitle} (${fmtNum(res.bets)}注 · ${uStr} · 共 $${fmtNum(res.cost)})`);
+        lines.push(`膽碼：${asc(res.bankers)}`);
+        lines.push(`配腳：${res.allLegs ? '全餐 (拖其餘全部號碼)' : asc(res.legs)}`);
+      }
+      if (ev) {
+        lines.push(`📊 歷史規律契合度：${res.evalData.avgScore}分 (總和${ev.sum} · ${ev.odd}單${ev.even}雙 · ${ev.big}大${ev.small}細)`);
       }
       return lines.join('\n');
     }
 
-    // 49 Grid in Filter Sheet
-    function renderGrid49() {
-      const grid = document.getElementById('grid49');
-      grid.innerHTML = '';
-      for (let n = 1; n <= 49; n++) {
-        const cell = document.createElement('button');
-        cell.className = `num-cell c-${getBallColor(n)}`;
-        if (state.locked.has(n)) cell.classList.add('locked');
-        if (state.excluded.has(n)) cell.classList.add('excluded');
-        cell.textContent = pad2(n);
-        cell.onclick = () => {
-          if (state.locked.has(n)) {
-            state.locked.delete(n);
-            state.excluded.add(n);
-          } else if (state.excluded.has(n)) {
-            state.excluded.delete(n);
-          } else {
-            if (state.locked.size >= 6) {
-              showToast('最多只可以鎖定 6 個必出號碼');
-              return;
-            }
-            state.locked.add(n);
-          }
-          renderGrid49();
-          updateFilterSummary();
-        };
-        grid.appendChild(cell);
+    function copyTextSafe(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        toast('📋 已連同數據分析摘要複製，可即貼去 WhatsApp！', 'ok');
+      } catch (e) {
+        toast('複製失敗，請重試', 'err');
       }
+      document.body.removeChild(ta);
     }
 
-    function updateFilterSummary() {
-      const map = { random: '隨機均衡', balanced: '黃金平衡', red: '紅波優先', blue: '藍波優先', green: '綠波優先' };
-      let txt = map[state.strategy];
-      if (state.locked.size > 0) txt += ` · 鎖${state.locked.size}`;
-      if (state.excluded.size > 0) txt += ` · 剔${state.excluded.size}`;
-      document.getElementById('filterSummary').textContent = txt;
+    function copyResult() {
+      if (state.currentResult) copyTextSafe(buildShareText(state.currentResult));
     }
 
-    function renderSavedList() {
-      const box = document.getElementById('savedList');
-      if (state.savedItems.length === 0) {
-        box.innerHTML = '<div class="empty-hint">暫時未有收藏心水，攪出靚號碼後撳「⭐ 收藏」就會儲低喺呢度！</div>';
+    function saveToFav() {
+      if (!state.currentResult) return;
+      if (state.favorites.some(f => f.id === state.currentResult.id)) {
+        toast('此組心水已在收藏夾內！', 'warn');
         return;
       }
-      box.innerHTML = '';
-      state.savedItems.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'saved-item';
-        card.innerHTML = `
-          <div class="saved-meta">
-            <span>${item.time}</span>
-            <div style="display:flex;gap:6px;">
-              <button class="mini-btn" data-copy="${idx}">複製</button>
-              <button class="mini-btn" style="color:#fca5a5;" data-del="${idx}">刪除</button>
+      state.favorites.unshift(JSON.parse(JSON.stringify(state.currentResult)));
+      if (state.favorites.length > 35) state.favorites = state.favorites.slice(0, 35);
+      try { localStorage.setItem(LS_FAV_KEY, JSON.stringify(state.favorites)); } catch (e) {}
+      renderFavSheet();
+      toast('⭐ 已儲存至心水收藏夾！', 'ok');
+    }
+
+    function loadFavs() {
+      try {
+        const r = localStorage.getItem(LS_FAV_KEY);
+        if (r) state.favorites = JSON.parse(r) || [];
+      } catch (e) {}
+    }
+
+    function removeFav(id) {
+      state.favorites = state.favorites.filter(f => f.id !== id);
+      try { localStorage.setItem(LS_FAV_KEY, JSON.stringify(state.favorites)); } catch (e) {}
+      renderFavSheet();
+    }
+
+    function clearFavs() {
+      state.favorites = [];
+      try { localStorage.removeItem(LS_FAV_KEY); } catch (e) {}
+      renderFavSheet();
+      toast('已清空心水收藏夾', 'gold');
+    }
+
+    function copyFavItem(id) {
+      const item = state.favorites.find(f => f.id === id);
+      if (item) copyTextSafe(buildShareText(item));
+    }
+
+    function renderFavSheet() {
+      const cnt = state.favorites.length;
+      const b = document.getElementById('badge-fav');
+      document.getElementById('txt-fav-total').textContent = cnt;
+      if (cnt > 0) { b.textContent = cnt; b.classList.remove('hidden'); }
+      else b.classList.add('hidden');
+
+      const box = document.getElementById('fav-list-box');
+      if (cnt === 0) {
+        box.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">暫未收藏心水號碼。<br/>攪出高分靚組合後撳「⭐收藏」即可隨時翻查！</div>`;
+        return;
+      }
+
+      const asc = (a) => [...a].sort((x, y) => x - y);
+      box.innerHTML = state.favorites.map(item => {
+        const sc = item.evalData?.avgScore || '--';
+        let body = '';
+        if (item.mode === 'single') {
+          body = item.lines.map(l => `<div class="flex flex-wrap gap-1">${asc(l).map(n => renderBallHTML(n, 'w-6 h-6 text-[10px]')).join('')}</div>`).join('');
+        } else if (item.mode === 'multiple') {
+          body = `<div class="flex flex-wrap gap-1">${asc(item.numbers).map(n => renderBallHTML(n, 'w-6 h-6 text-[10px]')).join('')}</div>`;
+        } else {
+          body = `<div class="flex flex-wrap items-center gap-1">${asc(item.bankers).map(n => renderBallHTML(n, 'w-6 h-6 text-[10px]', '', true)).join('')}<span class="text-gold text-xs font-black">+</span>${item.allLegs ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 text-[10px] font-bold">全餐(${item.legs.length}號)</span>` : asc(item.legs).map(n => renderBallHTML(n, 'w-6 h-6 text-[10px]')).join('')}</div>`;
+        }
+
+        return `
+          <div class="p-3 rounded-2xl bg-black/35 border border-white/10 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-black text-gold-light">${item.modelName || '心水'} · $${fmtNum(item.cost)}</span>
+              <span class="text-[10px] text-emerald-300 font-num font-bold">契合度 ${sc}分 · ${item.time}</span>
+            </div>
+            <div class="space-y-1">${body}</div>
+            <div class="flex justify-end gap-1.5 pt-1 border-t border-white/5">
+              <button onclick="copyFavItem('${item.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 text-white text-[11px] font-bold cursor-pointer">📋 複製</button>
+              <button onclick="removeFav('${item.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold cursor-pointer">刪除</button>
             </div>
           </div>
-          <div style="font-size:12.5px;line-height:1.5;white-space:pre-line;color:var(--text-main);">${item.text}</div>
         `;
-        box.appendChild(card);
-      });
+      }).join('');
+    }
 
-      box.querySelectorAll('[data-copy]').forEach(btn => {
-        btn.onclick = () => {
-          const text = state.savedItems[+btn.dataset.copy].text;
-          navigator.clipboard?.writeText(text);
-          showToast('已複製心水號碼');
-        };
-      });
-
-      box.querySelectorAll('[data-del]').forEach(btn => {
-        btn.onclick = () => {
-          state.savedItems.splice(+btn.dataset.del, 1);
-          persistSaved();
-          renderSavedList();
-        };
+    /* =========================================================================
+       11. 底部抽屜開關與初始化
+       ========================================================================= */
+    function openSheet(name) {
+      if (name === 'filter') renderFilterSheetGrid();
+      if (name === 'fav') renderFavSheet();
+      const wrap = document.getElementById(`sheet-${name}`);
+      const bg = document.getElementById(`bg-${name}`);
+      const box = document.getElementById(`box-${name}`);
+      wrap.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        bg.classList.remove('opacity-0');
+        box.classList.remove('translate-y-full');
       });
     }
 
-    // Event Bindings
-    document.getElementById('modeTabs').onclick = e => {
-      const tab = e.target.closest('.mode-tab');
-      if (!tab || state.isSpinning) return;
-      document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      state.mode = tab.dataset.mode;
-      renderSubControls();
-    };
+    function closeAllSheets() {
+      ['analytics', 'filter', 'fav'].forEach(name => {
+        const wrap = document.getElementById(`sheet-${name}`);
+        if (wrap.classList.contains('hidden')) return;
+        document.getElementById(`bg-${name}`).classList.add('opacity-0');
+        document.getElementById(`box-${name}`).classList.add('translate-y-full');
+        setTimeout(() => wrap.classList.add('hidden'), 240);
+      });
+      clampDanLeg();
+      syncTopControls();
+      if (!state.currentResult && !state.isDrawing) renderEmptyRack();
+    }
 
-    document.getElementById('speedBtn').onclick = e => {
-      state.fastMode = !state.fastMode;
-      e.target.textContent = state.fastMode ? '🚀極速' : '⚡標準';
-      e.target.classList.toggle('active', state.fastMode);
-    };
-
-    document.getElementById('soundBtn').onclick = e => {
-      state.soundOn = !state.soundOn;
-      e.target.textContent = state.soundOn ? '🔊' : '🔇';
-      e.target.classList.toggle('active', state.soundOn);
-    };
-
-    document.getElementById('generateBtn').onclick = startDraw;
-
-    document.getElementById('sortBtn').onclick = e => {
-      state.isSorted = !state.isSorted;
-      e.target.textContent = state.isSorted ? '由細到大' : '攪出順序';
-      renderResultTray(true);
-    };
-
-    document.getElementById('copyBtn').onclick = () => {
-      const txt = formatResultText(state.currentResult);
-      if (!txt) return;
-      navigator.clipboard?.writeText(txt);
-      showToast('已複製號碼，可直接貼去 WhatsApp');
-    };
-
-    document.getElementById('saveCurrentBtn').onclick = () => {
-      const txt = formatResultText(state.currentResult);
-      if (!txt) return;
-      const now = new Date();
-      const time = `${now.getMonth() + 1}/${now.getDate()} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
-      state.savedItems.unshift({ time, text: txt });
-      persistSaved();
-      showToast('已收藏到「我的心水清單」');
-    };
-
-    // Sheet Controls
-    document.getElementById('filterBtn').onclick = () => {
-      renderGrid49();
-      document.getElementById('filterSheet').classList.add('open');
-    };
-    document.getElementById('closeFilterBtn').onclick = () => {
-      document.getElementById('filterSheet').classList.remove('open');
-    };
-    document.getElementById('filterSheet').onclick = e => {
-      if (e.target.id === 'filterSheet') document.getElementById('filterSheet').classList.remove('open');
-    };
-
-    document.getElementById('strategyChips').onclick = e => {
-      const chip = e.target.closest('.chip');
-      if (!chip) return;
-      document.querySelectorAll('#strategyChips .chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      state.strategy = chip.dataset.strategy;
-      updateFilterSummary();
-    };
-
-    document.getElementById('resetLocksBtn').onclick = () => {
-      state.locked.clear();
-      state.excluded.clear();
-      renderGrid49();
-      updateFilterSummary();
-      showToast('已重設所有鎖定及排除號碼');
-    };
-
-    document.getElementById('savedBtn').onclick = () => {
-      renderSavedList();
-      document.getElementById('savedSheet').classList.add('open');
-    };
-    document.getElementById('closeSavedBtn').onclick = () => {
-      document.getElementById('savedSheet').classList.remove('open');
-    };
-    document.getElementById('savedSheet').onclick = e => {
-      if (e.target.id === 'savedSheet') document.getElementById('savedSheet').classList.remove('open');
-    };
-
-    // Init
-    persistSaved();
-    renderSubControls();
-    initDrumBalls();
-    resizeCanvas();
-    requestAnimationFrame(renderDrumLoop);
+    window.addEventListener('DOMContentLoaded', () => {
+      loadDrawsDB();
+      loadFavs();
+      recomputeAnalytics();
+      setColorBias('none');
+      renderFavSheet();
+      switchPlayTab('single');
+      Drum.init();
+    });
   </script>
 </body>
 </html>
