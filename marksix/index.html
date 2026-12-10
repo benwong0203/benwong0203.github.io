@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>香港六合彩心水號碼生成器</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="六合彩生成器" />
+  <meta name="theme-color" content="#071a14" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f5d061'/%3E%3Cstop offset='100%25' stop-color='%23b8860b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%23071a14'/%3E%3Ccircle cx='90' cy='90' r='64' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='50' fill='%230b261d'/%3E%3Ctext x='90' y='112' font-family='PingFang HK, sans-serif' font-size='64' font-weight='bold' fill='%23f5d061' text-anchor='middle'%3E%E5%85%AD%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d4af37'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%230b261d'/%3E%3Ctext x='32' y='41' font-family='sans-serif' font-size='28' font-weight='bold' fill='%23f5d061' text-anchor='middle'%3E%E5%85%AD%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-dark: #071a14;
+      --bg-panel: #0d2820;
+      --bg-card: #12352a;
+      --gold: #e6c15c;
+      --gold-bright: #ffe184;
+      --gold-dark: #a67c1e;
+      --text-main: #f3f7f5;
+      --text-muted: #93b0a6;
+      --border: rgba(230, 193, 92, 0.22);
+      --red-ball: #e63946;
+      --blue-ball: #2563eb;
+      --green-ball: #10b981;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: calc(10px + var(--safe-top)) 14px calc(14px + var(--safe-bottom));
+      gap: 8px;
+    }
+
+    /* Top Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #071a14;
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(230, 193, 92, 0.3);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn.active {
+      border-color: var(--gold);
+      background: rgba(230, 193, 92, 0.16);
+      color: var(--gold-bright);
+    }
+
+    .badge-count {
+      background: var(--gold);
+      color: #071a14;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 99px;
+    }
+
+    /* Mode Selector Bar */
+    .mode-bar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .mode-tab {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, rgba(230, 193, 92, 0.25), rgba(166, 124, 30, 0.2));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .sub-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .sub-select-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    select.compact-select {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .bet-summary {
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    /* Drum + Result Unified Stage */
+    .stage-card {
+      flex: 1;
+      min-height: 0;
+      background: radial-gradient(circle at 50% 35%, #143d30 0%, #091f18 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px 4px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      margin-right: 5px;
+    }
+
+    .status-dot.spinning {
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px var(--gold-bright);
+    }
+
+    .canvas-wrap {
+      flex: 1;
+      min-height: 110px;
+      position: relative;
+      width: 100%;
+    }
+
+    canvas#drumCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .skip-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      background: rgba(7, 26, 20, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      z-index: 5;
+    }
+
+    .skip-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Result Tray Attached Directly Below Drum */
+    .result-tray {
+      background: rgba(6, 20, 15, 0.92);
+      border-top: 1px solid var(--border);
+      padding: 9px 10px 10px;
+      flex-shrink: 0;
+      max-height: 46%;
+      overflow-y: auto;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      gap: 6px;
+    }
+
+    .result-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .result-tools {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .mini-btn:active {
+      transform: scale(0.95);
+    }
+
+    .ticket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ticket-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 6px 8px;
+      gap: 6px;
+    }
+
+    .ticket-idx {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 24px;
+    }
+
+    .balls-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .ball {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: #fff;
+      position: relative;
+      box-shadow: inset -2px -3px 6px rgba(0,0,0,0.45), inset 2px 2px 5px rgba(255,255,255,0.45), 0 2px 5px rgba(0,0,0,0.4);
+      animation: popIn 0.28s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+    }
+
+    .ball::after {
+      content: "";
+      position: absolute;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      z-index: 0;
+    }
+
+    .ball span {
+      position: relative;
+      z-index: 1;
+      color: #111827;
+      text-shadow: none;
+    }
+
+    .ball.red { background: radial-gradient(circle at 30% 30%, #ff6b6b, #b91c1c); }
+    .ball.blue { background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8); }
+    .ball.green { background: radial-gradient(circle at 30% 30%, #34d399, #047857); }
+
+    .ball.dan {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 1px;
+    }
+
+    .dan-tag {
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      background: var(--gold-bright);
+      color: #071a14;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 0 3px;
+      border-radius: 4px;
+      z-index: 2;
+      line-height: 1.2;
+    }
+
+    .sep-plus {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 13px;
+      margin: 0 1px;
+    }
+
+    .all-legs-pill {
+      background: rgba(230, 193, 92, 0.16);
+      border: 1px dashed var(--gold);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .empty-hint {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      padding: 10px 4px;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Primary CTA */
+    .cta-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 55%, #c79826 100%);
+      color: #071a14;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(230, 193, 92, 0.35);
+      transition: transform 0.12s, filter 0.15s;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+      filter: brightness(0.95);
+    }
+
+    .cta-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    /* Bottom Sheets (Filter & Saved) */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 520px;
+      max-height: 82dvh;
+      background: #0d2820;
+      border-top: 1px solid var(--gold);
+      border-radius: 20px 20px 0 0;
+      padding: 14px 16px calc(18px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sheet-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      border-color: var(--gold);
+      background: rgba(230, 193, 92, 0.2);
+      color: var(--gold-bright);
+    }
+
+    .grid-49 {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .num-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .num-cell.c-red { border-bottom: 3px solid var(--red-ball); }
+    .num-cell.c-blue { border-bottom: 3px solid var(--blue-ball); }
+    .num-cell.c-green { border-bottom: 3px solid var(--green-ball); }
+
+    .num-cell.locked {
+      background: rgba(230, 193, 92, 0.28);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .num-cell.excluded {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: #fca5a5;
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .saved-item {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .saved-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(13, 40, 32, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s;
+      z-index: 99;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">六</div>
+        <div class="brand-title">香港六合彩心水生成器</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="speedBtn" title="切換攪珠速度">⚡標準</button>
+        <button class="icon-btn active" id="soundBtn" title="音效開關">🔊</button>
+        <button class="icon-btn" id="filterBtn" title="進階心水設定">⚙️</button>
+        <button class="icon-btn" id="savedBtn" title="我的心水收藏">⭐<span class="badge-count" id="savedCount">0</span></button>
+      </div>
+    </header>
+
+    <!-- Mode & Bet Config -->
+    <section class="mode-bar">
+      <div class="mode-tabs" id="modeTabs">
+        <button class="mode-tab active" data-mode="single">單式</button>
+        <button class="mode-tab" data-mode="multiple">複式</button>
+        <button class="mode-tab" data-mode="banker">膽拖</button>
+        <button class="mode-tab" data-mode="preset">熱門套餐</button>
+      </div>
+      <div class="sub-controls">
+        <div class="sub-select-group" id="subControls"></div>
+        <div class="bet-summary" id="betSummary">1注 · $10</div>
+      </div>
+    </section>
+
+    <!-- Unified Drum & Instant Result Stage -->
+    <main class="stage-card">
+      <div class="stage-status">
+        <span><i class="status-dot" id="statusDot"></i><span id="statusText">49粒真實波色就緒</span></span>
+        <span id="filterSummary">隨機均衡</span>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="drumCanvas"></canvas>
+        <button class="skip-btn" id="skipBtn">⏩ 立即出齊</button>
+      </div>
+
+      <div class="result-tray" id="resultTray">
+        <div class="result-header">
+          <span class="result-label" id="resultLabel">即時攪出號碼</span>
+          <div class="result-tools" id="resultTools" style="display:none;">
+            <button class="mini-btn" id="sortBtn">由細到大</button>
+            <button class="mini-btn" id="copyBtn">📋 複製</button>
+            <button class="mini-btn" id="saveCurrentBtn">⭐ 收藏</button>
+          </div>
+        </div>
+        <div class="ticket-list" id="ticketList">
+          <div class="empty-hint">撳下面金色大掣開始攪珠，號碼會即時喺呢度彈出</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Primary Generate Button -->
+    <button class="cta-btn" id="generateBtn">🎱 開始攪珠生成</button>
+  </div>
+
+  <!-- Filter Bottom Sheet -->
+  <div class="sheet-backdrop" id="filterSheet">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <span class="sheet-title">⚙️ 進階心水篩選（可鎖定／排除號碼）</span>
+        <button class="mini-btn" id="closeFilterBtn">完成</button>
+      </div>
+
+      <div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">選號策略偏好</div>
+        <div class="chip-row" id="strategyChips">
+          <button class="chip active" data-strategy="random">🎲 完全隨機</button>
+          <button class="chip" data-strategy="balanced">⚖️ 黃金平衡（單雙大小均衡）</button>
+          <button class="chip" data-strategy="red">🔴 紅波優先</button>
+          <button class="chip" data-strategy="blue">🔵 藍波優先</button>
+          <button class="chip" data-strategy="green">🟢 綠波優先</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:12px;color:var(--text-muted);">點按號碼切換：<b style="color:var(--gold-bright);">1下鎖定必出</b> / <b style="color:#fca5a5;">2下排除</b></span>
+          <button class="mini-btn" id="resetLocksBtn">重設全部</button>
+        </div>
+        <div class="grid-49" id="grid49"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Favorites Bottom Sheet -->
+  <div class="sheet-backdrop" id="savedSheet">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <span class="sheet-title">⭐ 我的心水收藏清單（自動儲存在本機）</span>
+        <button class="mini-btn" id="closeSavedBtn">關閉</button>
+      </div>
+      <div id="savedList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Official HKJC Mark Six Ball Colors
+    const RED_BALLS = new Set([1, 2, 7, 8, 12, 13, 18, 19, 23, 24, 29, 30, 34, 35, 40, 45, 46]);
+    const BLUE_BALLS = new Set([3, 4, 9, 10, 14, 15, 20, 25, 26, 31, 36, 37, 41, 42, 47, 48]);
+    const GREEN_BALLS = new Set([5, 6, 11, 16, 17, 21, 22, 27, 28, 32, 33, 38, 39, 43, 44, 49]);
+
+    function getBallColor(n) {
+      if (RED_BALLS.has(n)) return 'red';
+      if (BLUE_BALLS.has(n)) return 'blue';
+      return 'green';
+    }
+
+    function pad2(n) {
+      return n < 10 ? '0' + n : '' + n;
+    }
+
+    function nCr(n, r) {
+      if (r < 0 || r > n) return 0;
+      if (r === 0 || r === n) return 1;
+      r = Math.min(r, n - r);
+      let res = 1;
+      for (let i = 1; i <= r; i++) {
+        res = (res * (n - i + 1)) / i;
+      }
+      return Math.round(res);
+    }
+
+    // App State
+    const state = {
+      mode: 'single', // single | multiple | banker | preset
+      singleLines: 1,
+      multipleCount: 7,
+      bankerDan: 2,
+      bankerLeg: 5, // 0 means 全餐
+      presetId: '5dan_all',
+      unitStake: 10, // 10 or 5
+      fastMode: false,
+      soundOn: true,
+      strategy: 'random',
+      locked: new Set(),
+      excluded: new Set(),
+      isSpinning: false,
+      isSorted: true,
+      currentResult: null,
+      expandLegs: false,
+      savedItems: []
+    };
+
+    const PRESETS = [
+      { id: '5dan_all', name: '5膽全餐（半注$220）', mode: 'banker', dan: 5, leg: 0, stake: 5 },
+      { id: '4dan_all', name: '4膽全餐（半注$4,950）', mode: 'banker', dan: 4, leg: 0, stake: 5 },
+      { id: '7multi_half', name: '7個字複式（半注$35）', mode: 'multiple', count: 7, stake: 5 },
+      { id: '8multi_half', name: '8個字複式（半注$140）', mode: 'multiple', count: 8, stake: 5 },
+      { id: '5single', name: '5注電腦單式（全注$50）', mode: 'single', lines: 5, stake: 10 }
+    ];
+
+    // Load saved items
+    try {
+      const raw = localStorage.getItem('hk_marksix_saved_v2');
+      if (raw) state.savedItems = JSON.parse(raw);
+    } catch (e) {}
+
+    function persistSaved() {
+      try {
+        localStorage.setItem('hk_marksix_saved_v2', JSON.stringify(state.savedItems));
+      } catch (e) {}
+      document.getElementById('savedCount').textContent = state.savedItems.length;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 1900);
+    }
+
+    // Web Audio Synthesizer
+    let audioCtx = null;
+    function playTone(freq, duration = 0.08, type = 'sine', vol = 0.12) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playPopSound(idx) {
+      const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+      playTone(scale[idx % scale.length], 0.14, 'triangle', 0.18);
+    }
+
+    // Sub-controls & Bet Calculation
+    function renderSubControls() {
+      const box = document.getElementById('subControls');
+      box.innerHTML = '';
+
+      if (state.mode === 'single') {
+        const sel = document.createElement('select');
+        sel.className = 'compact-select';
+        [1, 2, 3, 4, 5, 8, 10].forEach(n => {
+          const opt = document.createElement('option');
+          opt.value = n;
+          opt.textContent = `${n} 注單式`;
+          if (n === state.singleLines) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.onchange = e => { state.singleLines = +e.target.value; updateSummary(); };
+        box.appendChild(sel);
+        box.appendChild(createStakeSelect());
+      } else if (state.mode === 'multiple') {
+        const sel = document.createElement('select');
+        sel.className = 'compact-select';
+        for (let n = 7; n <= 15; n++) {
+          const opt = document.createElement('option');
+          opt.value = n;
+          opt.textContent = `${n} 個字複式`;
+          if (n === state.multipleCount) opt.selected = true;
+          sel.appendChild(opt);
+        }
+        sel.onchange = e => { state.multipleCount = +e.target.value; updateSummary(); };
+        box.appendChild(sel);
+        box.appendChild(createStakeSelect());
+      } else if (state.mode === 'banker') {
+        const danSel = document.createElement('select');
+        danSel.className = 'compact-select';
+        for (let d = 1; d <= 5; d++) {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = `${d} 膽`;
+          if (d === state.bankerDan) opt.selected = true;
+          danSel.appendChild(opt);
+        }
+        danSel.onchange = e => {
+          state.bankerDan = +e.target.value;
+          const minLeg = 7 - state.bankerDan;
+          if (state.bankerLeg !== 0 && state.bankerLeg < minLeg) state.bankerLeg = minLeg;
+          renderSubControls();
+        };
+
+        const legSel = document.createElement('select');
+        legSel.className = 'compact-select';
+        const minLeg = 7 - state.bankerDan;
+        const optAll = document.createElement('option');
+        optAll.value = 0;
+        optAll.textContent = `拖全餐 (${49 - state.bankerDan}腳)`;
+        if (state.bankerLeg === 0) optAll.selected = true;
+        legSel.appendChild(optAll);
+
+        for (let l = minLeg; l <= Math.min(20, 49 - state.bankerDan); l++) {
+          const opt = document.createElement('option');
+          opt.value = l;
+          opt.textContent = `拖 ${l} 腳`;
+          if (l === state.bankerLeg) opt.selected = true;
+          legSel.appendChild(opt);
+        }
+        legSel.onchange = e => { state.bankerLeg = +e.target.value; updateSummary(); };
+
+        box.appendChild(danSel);
+        box.appendChild(legSel);
+        box.appendChild(createStakeSelect());
+      } else if (state.mode === 'preset') {
+        const pSel = document.createElement('select');
+        pSel.className = 'compact-select';
+        PRESETS.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.name;
+          if (p.id === state.presetId) opt.selected = true;
+          pSel.appendChild(opt);
+        });
+        pSel.onchange = e => {
+          state.presetId = e.target.value;
+          const p = PRESETS.find(x => x.id === state.presetId);
+          if (p) state.unitStake = p.stake;
+          updateSummary();
+        };
+        box.appendChild(pSel);
+      }
+
+      updateSummary();
+    }
+
+    function createStakeSelect() {
+      const s = document.createElement('select');
+      s.className = 'compact-select';
+      [
+        { val: 10, label: '全注$10' },
+        { val: 5, label: '半注$5' }
+      ].forEach(item => {
+        const o = document.createElement('option');
+        o.value = item.val;
+        o.textContent = item.label;
+        if (item.val === state.unitStake) o.selected = true;
+        s.appendChild(o);
+      });
+      s.onchange = e => { state.unitStake = +e.target.value; updateSummary(); };
+      return s;
+    }
+
+    function getBetDetails() {
+      let effMode = state.mode;
+      let lines = state.singleLines;
+      let multCount = state.multipleCount;
+      let dan = state.bankerDan;
+      let leg = state.bankerLeg;
+      let stake = state.unitStake;
+
+      if (state.mode === 'preset') {
+        const p = PRESETS.find(x => x.id === state.presetId) || PRESETS[0];
+        effMode = p.mode;
+        stake = p.stake;
+        if (p.mode === 'single') lines = p.lines;
+        if (p.mode === 'multiple') multCount = p.count;
+        if (p.mode === 'banker') { dan = p.dan; leg = p.leg; }
+      }
+
+      let combinations = 1;
+      let label = '';
+      if (effMode === 'single') {
+        combinations = lines;
+        label = `單式 ${lines} 注`;
+      } else if (effMode === 'multiple') {
+        combinations = nCr(multCount, 6);
+        label = `${multCount}個字複式`;
+      } else if (effMode === 'banker') {
+        const actualLegs = leg === 0 ? (49 - dan) : leg;
+        combinations = nCr(actualLegs, 6 - dan);
+        label = leg === 0 ? `${dan}膽拖全餐` : `${dan}膽拖${leg}腳`;
+      }
+
+      const cost = combinations * stake;
+      return { effMode, lines, multCount, dan, leg, stake, combinations, cost, label };
+    }
+
+    function updateSummary() {
+      const d = getBetDetails();
+      document.getElementById('betSummary').textContent = `${d.combinations.toLocaleString()}注 · $${d.cost.toLocaleString()}`;
+    }
+
+    // Weighted Number Picker
+    function pickNumbers(count, presetLocked = null, extraExclude = null) {
+      const lockedArr = presetLocked ? [...presetLocked] : [...state.locked].filter(n => !state.excluded.has(n));
+      const pool = [];
+      for (let n = 1; n <= 49; n++) {
+        if (state.excluded.has(n)) continue;
+        if (lockedArr.includes(n)) continue;
+        if (extraExclude && extraExclude.has(n)) continue;
+        let weight = 1;
+        const col = getBallColor(n);
+        if (state.strategy === 'red' && col === 'red') weight = 3.2;
+        if (state.strategy === 'blue' && col === 'blue') weight = 3.2;
+        if (state.strategy === 'green' && col === 'green') weight = 3.2;
+        pool.push({ n, weight });
+      }
+
+      const chosen = lockedArr.slice(0, count);
+      while (chosen.length < count && pool.length > 0) {
+        const totalW = pool.reduce((s, item) => s + item.weight, 0);
+        let r = Math.random() * totalW;
+        let idx = 0;
+        for (let i = 0; i < pool.length; i++) {
+          r -= pool[i].weight;
+          if (r <= 0) { idx = i; break; }
+        }
+        chosen.push(pool[idx].n);
+        pool.splice(idx, 1);
+      }
+      return chosen;
+    }
+
+    function generateBalancedSet(count) {
+      let best = null;
+      let bestScore = -999;
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const candidate = pickNumbers(count);
+        let odd = 0, big = 0;
+        const cols = new Set();
+        candidate.forEach(n => {
+          if (n % 2 === 1) odd++;
+          if (n >= 25) big++;
+          cols.add(getBallColor(n));
+        });
+        const half = count / 2;
+        const score = -Math.abs(odd - half) - Math.abs(big - half) + cols.size * 1.5;
+        if (score > bestScore) {
+          bestScore = score;
+          best = candidate;
+        }
+      }
+      return best;
+    }
+
+    function drawSet(count, excludeSet = null) {
+      if (state.strategy === 'balanced' && !excludeSet) {
+        return generateBalancedSet(count);
+      }
+      return pickNumbers(count, null, excludeSet);
+    }
+
+    // Physics Drum Canvas Engine
+    const canvas = document.getElementById('drumCanvas');
+    const ctx = canvas.getContext('2d');
+    let drumBalls = [];
+    let drumW = 300;
+    let drumH = 180;
+    let highlightBall = null;
+    let spinTimer = null;
+
+    function initDrumBalls() {
+      drumBalls = [];
+      for (let n = 1; n <= 49; n++) {
+        const col = getBallColor(n);
+        drumBalls.push({
+          n,
+          col,
+          x: 40 + Math.random() * 220,
+          y: 30 + Math.random() * 110,
+          vx: (Math.random() - 0.5) * 2.2,
+          vy: (Math.random() - 0.5) * 2.2,
+          hidden: false
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      const wrap = document.getElementById('canvasWrap');
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      drumW = rect.width;
+      drumH = rect.height;
+      canvas.width = Math.round(drumW * dpr);
+      canvas.height = Math.round(drumH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const ro = new ResizeObserver(() => resizeCanvas());
+    ro.observe(document.getElementById('canvasWrap'));
+
+    function renderDrumLoop() {
+      ctx.clearRect(0, 0, drumW, drumH);
+
+      const padX = 16;
+      const padY = 10;
+      const boxW = Math.max(120, drumW - padX * 2);
+      const boxH = Math.max(80, drumH - padY * 2);
+      const radius = Math.min(22, boxH * 0.2);
+
+      // Transparent Glass Chamber
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(padX, padY, boxW, boxH, radius);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = state.isSpinning ? 'rgba(255, 225, 132, 0.65)' : 'rgba(230, 193, 92, 0.28)';
+      ctx.stroke();
+
+      // Air Jet Nozzle Glow at Bottom Center
+      if (state.isSpinning) {
+        const grad = ctx.createRadialGradient(drumW / 2, padY + boxH, 4, drumW / 2, padY + boxH - 20, boxH * 0.75);
+        grad.addColorStop(0, 'rgba(255, 225, 132, 0.22)');
+        grad.addColorStop(1, 'rgba(255, 225, 132, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(padX, padY, boxW, boxH);
+      }
+
+      const r = Math.max(9.5, Math.min(13, Math.min(boxW, boxH) * 0.075));
+
+      for (let i = 0; i < drumBalls.length; i++) {
+        const b = drumBalls[i];
+        if (b.hidden) continue;
+
+        if (state.isSpinning) {
+          // Upward air turbulence from center bottom
+          const dxCenter = b.x - drumW / 2;
+          if (Math.abs(dxCenter) < boxW * 0.28 && b.y > padY + boxH * 0.45) {
+            b.vy -= 1.35 + Math.random() * 0.9;
+            b.vx += (Math.random() - 0.5) * 2.4;
+          } else {
+            b.vy += 0.28; // gravity on sides
+            b.vx += (drumW / 2 - b.x) * 0.004;
+          }
+          b.vx *= 0.985;
+          b.vy *= 0.985;
+        } else {
+          // Gentle idle float
+          b.vx += (Math.random() - 0.5) * 0.08;
+          b.vy += (Math.random() - 0.5) * 0.08;
+          const speed = Math.hypot(b.vx, b.vy);
+          if (speed > 1.1) {
+            b.vx = (b.vx / speed) * 1.1;
+            b.vy = (b.vy / speed) * 1.1;
+          }
+        }
+
+        b.x += b.vx;
+        b.y += b.vy;
+
+        const minX = padX + r + 3;
+        const maxX = padX + boxW - r - 3;
+        const minY = padY + r + 3;
+        const maxY = padY + boxH - r - 3;
+
+        if (b.x < minX) { b.x = minX; b.vx = Math.abs(b.vx) * 0.85; }
+        if (b.x > maxX) { b.x = maxX; b.vx = -Math.abs(b.vx) * 0.85; }
+        if (b.y < minY) { b.y = minY; b.vy = Math.abs(b.vy) * 0.85; }
+        if (b.y > maxY) { b.y = maxY; b.vy = -Math.abs(b.vy) * 0.85; }
+
+        drawSingleBall(b.x, b.y, r, b.n, b.col);
+      }
+
+      // Spotlight Drawn Ball Animation
+      if (highlightBall && highlightBall.alpha > 0) {
+        ctx.save();
+        ctx.globalAlpha = highlightBall.alpha;
+        const hr = r * 2.1;
+        ctx.beginPath();
+        ctx.arc(drumW / 2, drumH / 2, hr + 8, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 225, 132, 0.25)';
+        ctx.fill();
+        drawSingleBall(drumW / 2, drumH / 2, hr, highlightBall.n, highlightBall.col);
+        ctx.restore();
+        highlightBall.alpha -= 0.032;
+      }
+
+      ctx.restore();
+      requestAnimationFrame(renderDrumLoop);
+    }
+
+    function drawSingleBall(x, y, r, num, col) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      if (col === 'red') ctx.fillStyle = '#e63946';
+      else if (col === 'blue') ctx.fillStyle = '#2563eb';
+      else ctx.fillStyle = '#10b981';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.66, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.fill();
+
+      ctx.fillStyle = '#111827';
+      ctx.font = `bold ${Math.round(r * 0.88)}px -apple-system, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(num, x, y + 0.5);
+    }
+
+    // Generate Flow & Live Ball Popping
+    function startDraw() {
+      if (state.isSpinning) return;
+      const details = getBetDetails();
+
+      // Validate locks
+      const validLocks = [...state.locked].filter(n => !state.excluded.has(n));
+      if (details.effMode === 'banker' && validLocks.length > details.dan) {
+        showToast(`你鎖定咗 ${validLocks.length} 個號碼，多過 ${details.dan} 膽上限`);
+        return;
+      }
+
+      state.isSpinning = true;
+      state.expandLegs = false;
+      drumBalls.forEach(b => b.hidden = false);
+
+      const genBtn = document.getElementById('generateBtn');
+      const skipBtn = document.getElementById('skipBtn');
+      const statusDot = document.getElementById('statusDot');
+      const statusText = document.getElementById('statusText');
+
+      genBtn.disabled = true;
+      genBtn.textContent = '🌪️ 氣流攪珠中...';
+      skipBtn.classList.add('visible');
+      statusDot.classList.add('spinning');
+      statusText.textContent = '高速氣流翻滾抽波中';
+      document.getElementById('resultTools').style.display = 'none';
+
+      // Pre-compute final payload
+      let payload = {
+        label: details.label,
+        cost: details.cost,
+        combinations: details.combinations,
+        effMode: details.effMode,
+        tickets: [], // for single
+        numbers: [], // for multiple
+        danNums: [], // for banker
+        legNums: [], // for banker
+        isAllLegs: false
+      };
+
+      const revealQueue = [];
+
+      if (details.effMode === 'single') {
+        for (let i = 0; i < details.lines; i++) {
+          const line = drawSet(6);
+          payload.tickets.push([]);
+          line.forEach(n => revealQueue.push({ type: 'single', lineIdx: i, n }));
+        }
+      } else if (details.effMode === 'multiple') {
+        const nums = drawSet(details.multCount);
+        nums.forEach(n => revealQueue.push({ type: 'multiple', n }));
+      } else if (details.effMode === 'banker') {
+        const danNums = drawSet(details.dan);
+        const danSet = new Set(danNums);
+        danNums.forEach(n => revealQueue.push({ type: 'dan', n }));
+
+        if (details.leg === 0) {
+          payload.isAllLegs = true;
+          for (let n = 1; n <= 49; n++) {
+            if (!danSet.has(n)) payload.legNums.push(n);
+          }
+        } else {
+          const legs = drawSet(details.leg, danSet);
+          legs.forEach(n => revealQueue.push({ type: 'leg', n }));
+        }
+      }
+
+      state.currentResult = payload;
+      renderResultTray(false);
+
+      const stepDelay = state.fastMode ? 85 : 260;
+      const initialSpin = state.fastMode ? 220 : 650;
+      let qIdx = 0;
+
+      function finishAllImmediately() {
+        clearTimeout(spinTimer);
+        while (qIdx < revealQueue.length) {
+          applyQueueItem(revealQueue[qIdx++], false);
+        }
+        completeDraw();
+      }
+
+      skipBtn.onclick = finishAllImmediately;
+
+      function applyQueueItem(item, withEffect) {
+        if (item.type === 'single') {
+          payload.tickets[item.lineIdx].push(item.n);
+        } else if (item.type === 'multiple') {
+          payload.numbers.push(item.n);
+        } else if (item.type === 'dan') {
+          payload.danNums.push(item.n);
+        } else if (item.type === 'leg') {
+          payload.legNums.push(item.n);
+        }
+
+        const ballObj = drumBalls.find(b => b.n === item.n);
+        if (ballObj && revealQueue.length <= 16) ballObj.hidden = true;
+
+        if (withEffect) {
+          highlightBall = { n: item.n, col: getBallColor(item.n), alpha: 1 };
+          playPopSound(qIdx);
+        }
+        renderResultTray(false);
+      }
+
+      function stepNext() {
+        if (qIdx >= revealQueue.length) {
+          completeDraw();
+          return;
+        }
+        applyQueueItem(revealQueue[qIdx], true);
+        qIdx++;
+        spinTimer = setTimeout(stepNext, stepDelay);
+      }
+
+      spinTimer = setTimeout(stepNext, initialSpin);
+    }
+
+    function completeDraw() {
+      state.isSpinning = false;
+      const genBtn = document.getElementById('generateBtn');
+      const skipBtn = document.getElementById('skipBtn');
+      const statusDot = document.getElementById('statusDot');
+      const statusText = document.getElementById('statusText');
+
+      genBtn.disabled = false;
+      genBtn.textContent = '🎱 再攪一次生成';
+      skipBtn.classList.remove('visible');
+      statusDot.classList.remove('spinning');
+      statusText.textContent = '攪珠完成 · 祝你好運';
+      document.getElementById('resultTools').style.display = 'flex';
+      renderResultTray(true);
+    }
+
+    function createBallEl(n, isDan = false) {
+      const div = document.createElement('div');
+      div.className = `ball ${getBallColor(n)}${isDan ? ' dan' : ''}`;
+      const sp = document.createElement('span');
+      sp.textContent = pad2(n);
+      div.appendChild(sp);
+      if (isDan) {
+        const tag = document.createElement('i');
+        tag.className = 'dan-tag';
+        tag.textContent = '膽';
+        div.appendChild(tag);
+      }
+      return div;
+    }
+
+    function renderResultTray(isDone) {
+      const res = state.currentResult;
+      const list = document.getElementById('ticketList');
+      const label = document.getElementById('resultLabel');
+      if (!res) return;
+
+      label.textContent = `${res.label}（$${res.cost.toLocaleString()}）`;
+      list.innerHTML = '';
+
+      const sortFn = (a, b) => (state.isSorted && isDone ? a - b : 0);
+
+      if (res.effMode === 'single') {
+        res.tickets.forEach((nums, i) => {
+          if (nums.length === 0) return;
+          const row = document.createElement('div');
+          row.className = 'ticket-row';
+          const idx = document.createElement('span');
+          idx.className = 'ticket-idx';
+          idx.textContent = `#${i + 1}`;
+          const wrap = document.createElement('div');
+          wrap.className = 'balls-wrap';
+          [...nums].sort(sortFn).forEach(n => wrap.appendChild(createBallEl(n)));
+          row.appendChild(idx);
+          row.appendChild(wrap);
+          list.appendChild(row);
+        });
+      } else if (res.effMode === 'multiple') {
+        const row = document.createElement('div');
+        row.className = 'ticket-row';
+        const wrap = document.createElement('div');
+        wrap.className = 'balls-wrap';
+        [...res.numbers].sort(sortFn).forEach(n => wrap.appendChild(createBallEl(n)));
+        row.appendChild(wrap);
+        list.appendChild(row);
+      } else if (res.effMode === 'banker') {
+        const row = document.createElement('div');
+        row.className = 'ticket-row';
+        const wrap = document.createElement('div');
+        wrap.className = 'balls-wrap';
+
+        [...res.danNums].sort(sortFn).forEach(n => wrap.appendChild(createBallEl(n, true)));
+
+        if (res.danNums.length > 0) {
+          const plus = document.createElement('span');
+          plus.className = 'sep-plus';
+          plus.textContent = '拖';
+          wrap.appendChild(plus);
+        }
+
+        if (res.isAllLegs) {
+          if (!state.expandLegs) {
+            const pill = document.createElement('button');
+            pill.className = 'all-legs-pill';
+            pill.textContent = `＋全餐 ${res.legNums.length} 腳（點擊展開）`;
+            pill.onclick = () => { state.expandLegs = true; renderResultTray(true); };
+            wrap.appendChild(pill);
+          } else {
+            [...res.legNums].sort((a, b) => a - b).forEach(n => wrap.appendChild(createBallEl(n)));
+          }
+        } else {
+          [...res.legNums].sort(sortFn).forEach(n => wrap.appendChild(createBallEl(n)));
+        }
+
+        row.appendChild(wrap);
+        list.appendChild(row);
+      }
+
+      const tray = document.getElementById('resultTray');
+      tray.scrollTop = tray.scrollHeight;
+    }
+
+    function formatResultText(res) {
+      if (!res) return '';
+      let lines = [`【香港六合彩心水】${res.label}（$${res.cost.toLocaleString()}）`];
+      if (res.effMode === 'single') {
+        res.tickets.forEach((t, i) => {
+          const arr = [...t].sort((a, b) => a - b).map(pad2).join(', ');
+          lines.push(`第${i + 1}注：${arr}`);
+        });
+      } else if (res.effMode === 'multiple') {
+        const arr = [...res.numbers].sort((a, b) => a - b).map(pad2).join(', ');
+        lines.push(`複式號碼：${arr}`);
+      } else if (res.effMode === 'banker') {
+        const dArr = [...res.danNums].sort((a, b) => a - b).map(pad2).join(', ');
+        if (res.isAllLegs) {
+          lines.push(`膽碼：${dArr} ＋ 拖全餐（${res.legNums.length}腳）`);
+        } else {
+          const lArr = [...res.legNums].sort((a, b) => a - b).map(pad2).join(', ');
+          lines.push(`膽碼：${dArr} 拖 ${lArr}`);
+        }
+      }
+      return lines.join('\n');
+    }
+
+    // 49 Grid in Filter Sheet
+    function renderGrid49() {
+      const grid = document.getElementById('grid49');
+      grid.innerHTML = '';
+      for (let n = 1; n <= 49; n++) {
+        const cell = document.createElement('button');
+        cell.className = `num-cell c-${getBallColor(n)}`;
+        if (state.locked.has(n)) cell.classList.add('locked');
+        if (state.excluded.has(n)) cell.classList.add('excluded');
+        cell.textContent = pad2(n);
+        cell.onclick = () => {
+          if (state.locked.has(n)) {
+            state.locked.delete(n);
+            state.excluded.add(n);
+          } else if (state.excluded.has(n)) {
+            state.excluded.delete(n);
+          } else {
+            if (state.locked.size >= 6) {
+              showToast('最多只可以鎖定 6 個必出號碼');
+              return;
+            }
+            state.locked.add(n);
+          }
+          renderGrid49();
+          updateFilterSummary();
+        };
+        grid.appendChild(cell);
+      }
+    }
+
+    function updateFilterSummary() {
+      const map = { random: '隨機均衡', balanced: '黃金平衡', red: '紅波優先', blue: '藍波優先', green: '綠波優先' };
+      let txt = map[state.strategy];
+      if (state.locked.size > 0) txt += ` · 鎖${state.locked.size}`;
+      if (state.excluded.size > 0) txt += ` · 剔${state.excluded.size}`;
+      document.getElementById('filterSummary').textContent = txt;
+    }
+
+    function renderSavedList() {
+      const box = document.getElementById('savedList');
+      if (state.savedItems.length === 0) {
+        box.innerHTML = '<div class="empty-hint">暫時未有收藏心水，攪出靚號碼後撳「⭐ 收藏」就會儲低喺呢度！</div>';
+        return;
+      }
+      box.innerHTML = '';
+      state.savedItems.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'saved-item';
+        card.innerHTML = `
+          <div class="saved-meta">
+            <span>${item.time}</span>
+            <div style="display:flex;gap:6px;">
+              <button class="mini-btn" data-copy="${idx}">複製</button>
+              <button class="mini-btn" style="color:#fca5a5;" data-del="${idx}">刪除</button>
+            </div>
+          </div>
+          <div style="font-size:12.5px;line-height:1.5;white-space:pre-line;color:var(--text-main);">${item.text}</div>
+        `;
+        box.appendChild(card);
+      });
+
+      box.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.onclick = () => {
+          const text = state.savedItems[+btn.dataset.copy].text;
+          navigator.clipboard?.writeText(text);
+          showToast('已複製心水號碼');
+        };
+      });
+
+      box.querySelectorAll('[data-del]').forEach(btn => {
+        btn.onclick = () => {
+          state.savedItems.splice(+btn.dataset.del, 1);
+          persistSaved();
+          renderSavedList();
+        };
+      });
+    }
+
+    // Event Bindings
+    document.getElementById('modeTabs').onclick = e => {
+      const tab = e.target.closest('.mode-tab');
+      if (!tab || state.isSpinning) return;
+      document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      state.mode = tab.dataset.mode;
+      renderSubControls();
+    };
+
+    document.getElementById('speedBtn').onclick = e => {
+      state.fastMode = !state.fastMode;
+      e.target.textContent = state.fastMode ? '🚀極速' : '⚡標準';
+      e.target.classList.toggle('active', state.fastMode);
+    };
+
+    document.getElementById('soundBtn').onclick = e => {
+      state.soundOn = !state.soundOn;
+      e.target.textContent = state.soundOn ? '🔊' : '🔇';
+      e.target.classList.toggle('active', state.soundOn);
+    };
+
+    document.getElementById('generateBtn').onclick = startDraw;
+
+    document.getElementById('sortBtn').onclick = e => {
+      state.isSorted = !state.isSorted;
+      e.target.textContent = state.isSorted ? '由細到大' : '攪出順序';
+      renderResultTray(true);
+    };
+
+    document.getElementById('copyBtn').onclick = () => {
+      const txt = formatResultText(state.currentResult);
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt);
+      showToast('已複製號碼，可直接貼去 WhatsApp');
+    };
+
+    document.getElementById('saveCurrentBtn').onclick = () => {
+      const txt = formatResultText(state.currentResult);
+      if (!txt) return;
+      const now = new Date();
+      const time = `${now.getMonth() + 1}/${now.getDate()} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      state.savedItems.unshift({ time, text: txt });
+      persistSaved();
+      showToast('已收藏到「我的心水清單」');
+    };
+
+    // Sheet Controls
+    document.getElementById('filterBtn').onclick = () => {
+      renderGrid49();
+      document.getElementById('filterSheet').classList.add('open');
+    };
+    document.getElementById('closeFilterBtn').onclick = () => {
+      document.getElementById('filterSheet').classList.remove('open');
+    };
+    document.getElementById('filterSheet').onclick = e => {
+      if (e.target.id === 'filterSheet') document.getElementById('filterSheet').classList.remove('open');
+    };
+
+    document.getElementById('strategyChips').onclick = e => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      document.querySelectorAll('#strategyChips .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      state.strategy = chip.dataset.strategy;
+      updateFilterSummary();
+    };
+
+    document.getElementById('resetLocksBtn').onclick = () => {
+      state.locked.clear();
+      state.excluded.clear();
+      renderGrid49();
+      updateFilterSummary();
+      showToast('已重設所有鎖定及排除號碼');
+    };
+
+    document.getElementById('savedBtn').onclick = () => {
+      renderSavedList();
+      document.getElementById('savedSheet').classList.add('open');
+    };
+    document.getElementById('closeSavedBtn').onclick = () => {
+      document.getElementById('savedSheet').classList.remove('open');
+    };
+    document.getElementById('savedSheet').onclick = e => {
+      if (e.target.id === 'savedSheet') document.getElementById('savedSheet').classList.remove('open');
+    };
+
+    // Init
+    persistSaved();
+    renderSubControls();
+    initDrumBalls();
+    resizeCanvas();
+    requestAnimationFrame(renderDrumLoop);
+  </script>
+</body>
+</html>
